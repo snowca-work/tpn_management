@@ -7,7 +7,8 @@ export type FieldType =
   | "url"
   | "boolean"
   | "select"
-  | "multiselect";
+  | "multiselect"
+  | "radio";
 
 export interface Account {
   id: string;
@@ -17,6 +18,8 @@ export interface Account {
   lastLoginAt?: string | null;
   /** member 角色對應的醫師資料 id（僅能編輯此筆） */
   doctorId?: string | null;
+  /** admin 角色被指派管理的醫師 id 清單 */
+  assignedDoctorIds?: string[];
   createdAt: string;
 }
 
@@ -26,7 +29,8 @@ export interface CustomFieldDefinition {
   section: string;
   label: string;
   fieldType: FieldType;
-  options: string[];
+  options?: (string | { label: string; value: string })[] | null;
+  optionsSource?: "usa_states" | "taiwan_counties" | null;
   dependsOn?: { field_key: string; value: unknown } | null;
   placeholder?: string | null;
   isRequired: boolean;
@@ -88,4 +92,22 @@ export interface FormConfig {
   isOpen: boolean;
   welcomeTitle: string;
   welcomeDescription: string;
+}
+
+export interface SurveyField {
+  customFieldId: string;
+  isRequired: boolean;
+  sortOrder: number;
+  hideLabel?: boolean;
+  helpText?: string | null;
+}
+
+export interface SurveyConfig {
+  id: string;
+  name: string;
+  description?: string;
+  fields: SurveyField[];
+  isActive: boolean;
+  createdAt: string;
+  updatedAt: string;
 }

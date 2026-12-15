@@ -1,0 +1,96 @@
+[
+  {
+    "id": "survey-0000-0000-0000-000000000001",
+    "name": "醫師申請表單",
+    "description": "心理師名錄申請專用問卷",
+    "fields": [
+      {
+        "customFieldId": "f0000000-0000-4000-8000-000000000001",
+        "isRequired": false,
+        "sortOrder": 1,
+        "hideLabel": false,
+        "helpText": null
+      },
+      {
+        "customFieldId": "f0000000-0000-4000-8000-000000000002",
+        "isRequired": false,
+        "sortOrder": 2,
+        "hideLabel": false,
+        "helpText": null
+      },
+      {
+        "customFieldId": "f0000000-0000-4000-8000-000000000003",
+        "isRequired": false,
+        "sortOrder": 3,
+        "hideLabel": false,
+        "helpText": null
+      },
+      {
+        "customFieldId": "f0000000-0000-4000-8000-000000000004",
+        "isRequired": false,
+        "sortOrder": 4,
+        "hideLabel": false,
+        "helpText": null
+      },
+      {
+        "customFieldId": "f0000000-0000-4000-8000-000000000005",
+        "isRequired": false,
+        "sortOrder": 5,
+        "hideLabel": false,
+        "helpText": null
+      },
+      {
+        "customFieldId": "f0000000-0000-4000-8000-000000000006",
+        "isRequired": false,
+        "sortOrder": 6,
+        "hideLabel": false,
+        "helpText": null
+      },
+      {
+        "customFieldId": "f0000000-0000-4000-8000-000000000007",
+        "isRequired": false,
+        "sortOrder": 7,
+        "hideLabel": false,
+        "helpText": null
+      },
+      {
+        "customFieldId": "f0000000-0000-4000-8000-000000000008",
+        "isRequired": false,
+        "sortOrder": 8,
+        "hideLabel": false,
+        "helpText": null
+      },
+      {
+        "customFieldId": "f0000000-0000-4000-8000-000000000009",
+        "isRequired": false,
+        "sortOrder": 9,
+        "hideLabel": false,
+        "helpText": null
+      },
+      {
+        "customFieldId": "f0000000-0000-4000-8000-000000000010",
+        "isRequired": false,
+        "sortOrder": 10,
+        "hideLabel": false,
+        "helpText": null
+      },
+      {
+        "customFieldId": "f0000000-0000-4000-8000-000000000011",
+        "isRequired": false,
+        "sortOrder": 11,
+        "hideLabel": false,
+        "helpText": null
+      },
+      {
+        "customFieldId": "f0000000-0000-4000-8000-000000000012",
+        "isRequired": false,
+        "sortOrder": 12,
+        "hideLabel": false,
+        "helpText": null
+      }
+    ],
+    "isActive": true,
+    "createdAt": "2024-01-01T00:00:00Z",
+    "updatedAt": "2024-01-01T00:00:00Z"
+  }
+]

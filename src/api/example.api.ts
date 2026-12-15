@@ -1,4 +1,5 @@
 import request from "./request";
+import doctorsJson from "@/mock/doctors.json";
 
 export interface LoginPayload {
   username: string;
@@ -24,7 +25,18 @@ function b64url(obj: object) {
 }
 
 function devLogin(data: LoginPayload): Promise<{ token: string }> {
-  const acc = DEV_ACCOUNTS[data.username];
+  let acc = DEV_ACCOUNTS[data.username];
+  // 已審核上架的醫師（member）可用 Email 登入；待接上 DB 後改由後端驗證
+  if (!acc) {
+    const doctor = (
+      doctorsJson as { id: string; mail: string; status: string }[]
+    ).find(
+      (d) =>
+        d.status === "published" &&
+        d.mail.toLowerCase() === data.username.trim().toLowerCase(),
+    );
+    if (doctor) acc = { password: "", role: "member", doctorId: doctor.id };
+  }
   if (!acc || acc.password !== data.password) {
     return Promise.reject(new Error("invalid credentials"));
   }

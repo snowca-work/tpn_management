@@ -2,10 +2,14 @@
 import { h } from "vue";
 import { NButton, NTag } from "naive-ui";
 import type { DataTableColumns } from "naive-ui";
-import dayjs from "dayjs";
-import { getAccounts, createAccount, updateAccount } from "@/api/admin.api";
+import {
+  getAccounts,
+  createAccount,
+  updateAccount,
+  getDoctors,
+} from "@/api/admin.api";
 import { useAppStore } from "@/stores/useAppStore";
-import type { Account, Role } from "@/types";
+import type { Account, Doctor, Role } from "@/types";
 import {
   ROLE_LABEL,
   assignableRoles,
@@ -70,13 +74,38 @@ const editForm = reactive({
   username: "",
   role: "member" as Role,
   isActive: true,
+  assignedDoctorIds: [] as (string | null)[],
 });
+// 已審核並出現在醫師管理的人員（上架中）
+const doctorList = ref<Doctor[]>([]);
+async function loadDoctors() {
+  doctorList.value = await getDoctors({ status: "published" });
+}
+onMounted(loadDoctors);
+function doctorOptions(index: number) {
+  const picked = editForm.assignedDoctorIds.filter(
+    (id, i) => id && i !== index,
+  );
+  return doctorList.value
+    .filter((d) => !picked.includes(d.id))
+    .map((d) => ({
+      label: `${d.memberNameEn}${d.memberNameCh ? ` ${d.memberNameCh}` : ""} (${d.mail})`,
+      value: d.id,
+    }));
+}
+function addAssigned() {
+  editForm.assignedDoctorIds.push(null);
+}
+function removeAssigned(index: number) {
+  editForm.assignedDoctorIds.splice(index, 1);
+}
 function openEdit(row: Account) {
   Object.assign(editForm, {
     id: row.id,
     username: row.username,
     role: row.role,
     isActive: row.isActive,
+    assignedDoctorIds: [...(row.assignedDoctorIds ?? [])],
   });
   showEdit.value = true;
 }
@@ -92,6 +121,10 @@ async function submitEdit() {
     username: editForm.username,
     role: editForm.role,
     isActive: editForm.isActive,
+    assignedDoctorIds:
+      editForm.role === "admin"
+        ? editForm.assignedDoctorIds.filter((id): id is string => !!id)
+        : undefined,
   });
   message.success("已更新");
   showEdit.value = false;
@@ -119,12 +152,6 @@ const columns = computed<DataTableColumns<Account>>(() => [
         { type: row.isActive ? "success" : "default", size: "small" },
         () => (row.isActive ? "啟用" : "停用"),
       ),
-  },
-  {
-    title: "最後登入",
-    key: "lastLoginAt",
-    render: (row) =>
-      row.lastLoginAt ? dayjs(row.lastLoginAt).format("YYYY-MM-DD HH:mm") : "-",
   },
   {
     title: "操作",
@@ -202,6 +229,29 @@ const columns = computed<DataTableColumns<Account>>(() => [
         </n-form-item>
         <n-form-item label="啟用">
           <n-switch v-model:value="editForm.isActive" />
+        </n-form-item>
+        <n-form-item v-if="editForm.role === 'admin'" label="指派人員">
+          <div class="flex w-full flex-col gap-2">
+            <div
+              v-for="(_, i) in editForm.assignedDoctorIds"
+              :key="i"
+              class="flex items-center gap-2"
+            >
+              <n-select
+                v-model:value="editForm.assignedDoctorIds[i]"
+                :options="doctorOptions(i)"
+                placeholder="選擇已審核的醫師"
+                filterable
+                class="flex-1"
+              />
+              <n-button quaternary type="error" @click="removeAssigned(i)">
+                🗑
+              </n-button>
+            </div>
+            <div>
+              <n-button size="small" @click="addAssigned">＋</n-button>
+            </div>
+          </div>
         </n-form-item>
       </n-form>
       <div class="flex justify-end gap-2">

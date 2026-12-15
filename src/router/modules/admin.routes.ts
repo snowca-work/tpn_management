@@ -33,6 +33,12 @@ const routes: RouteRecordRaw[] = [
         meta: { roles: ALL_ROLES },
       },
       {
+        path: "profile",
+        name: "profile",
+        component: () => import("@/views/ProfileSettingsView.vue"),
+        meta: { roles: ["member"] },
+      },
+      {
         path: "submissions",
         name: "submissions",
         component: () => import("@/views/SubmissionsView.vue"),
@@ -48,6 +54,12 @@ const routes: RouteRecordRaw[] = [
         path: "custom-fields",
         name: "custom-fields",
         component: () => import("@/views/CustomFieldsView.vue"),
+        meta: { roles: ADMIN_UP },
+      },
+      {
+        path: "survey-config",
+        name: "survey-config",
+        component: () => import("@/views/SurveyConfigView.vue"),
         meta: { roles: ADMIN_UP },
       },
       {

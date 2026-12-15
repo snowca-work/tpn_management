@@ -41,8 +41,11 @@ async function onSubmit() {
         :rules="rules"
         @submit.prevent="onSubmit"
       >
-        <n-form-item label="帳號" path="username">
-          <n-input v-model:value="model.username" placeholder="Username" />
+        <n-form-item label="帳號 / Email" path="username">
+          <n-input
+            v-model:value="model.username"
+            placeholder="Username 或 member Email"
+          />
         </n-form-item>
         <n-form-item label="密碼" path="password">
           <n-input

@@ -21,6 +21,7 @@ const typeOptions = [
   "boolean",
   "select",
   "multiselect",
+  "radio",
 ].map((v) => ({ label: v, value: v }));
 const sectionOptions = ["basic", "practice", "region"].map((v) => ({
   label: v,
@@ -34,6 +35,7 @@ function blank(): Partial<CustomFieldDefinition> {
     label: "",
     fieldType: "text",
     options: [],
+    optionsSource: undefined,
     placeholder: "",
     isRequired: false,
     showInForm: true,
@@ -45,8 +47,16 @@ function blank(): Partial<CustomFieldDefinition> {
 }
 const form = ref<Partial<CustomFieldDefinition>>(blank());
 const hasOptions = computed(() =>
-  ["select", "multiselect"].includes(form.value.fieldType ?? ""),
+  ["select", "multiselect", "radio"].includes(form.value.fieldType ?? ""),
 );
+
+/** 為了相容 n-dynamic-tags，將 null/undefined 轉換為空陣列 */
+const formOptions = computed({
+  get: () => form.value.options ?? [],
+  set: (val) => {
+    form.value.options = val.length > 0 ? val : null;
+  },
+});
 
 async function load() {
   list.value = (await getCustomFields()).sort(
@@ -153,7 +163,13 @@ onMounted(load);
           <n-select v-model:value="form.fieldType" :options="typeOptions" />
         </n-form-item>
         <n-form-item v-if="hasOptions" label="選項">
-          <n-dynamic-tags v-model:value="form.options" />
+          <n-dynamic-tags
+            v-model:value="formOptions"
+            placeholder="添加選項或使用 optionsSource"
+          />
+          <div class="mt-2 text-xs text-gray-500">
+            使用 optionsSource 時可留空；支援值：usa_states、taiwan_counties
+          </div>
         </n-form-item>
         <n-form-item label="Placeholder">
           <n-input v-model:value="form.placeholder" />

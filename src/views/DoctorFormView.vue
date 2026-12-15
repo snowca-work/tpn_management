@@ -17,6 +17,11 @@ const message = useMessage();
 const id = computed(() => route.params.id as string | undefined);
 // member 僅能編輯自己的資料，其餘唯讀
 const readonly = computed(() => !!id.value && !store.canEditDoctor(id.value));
+// member 能看到但不能改「是否為會員」
+const disabledIsMember = computed(
+  (): boolean =>
+    !!(store.isMember && id.value && store.canEditDoctor(id.value)),
+);
 const saving = ref(false);
 const fields = ref<CustomFieldDefinition[]>([]);
 const model = ref<Partial<Doctor>>({
@@ -62,8 +67,16 @@ onMounted(async () => {
 </script>
 
 <template>
-  <n-card :title="id ? (readonly ? '檢視醫師' : '編輯醫師') : '新增醫師'">
-    <DoctorProfileForm v-model="model" :fields="fields" :readonly="readonly">
+  <n-card
+    :title="id ? (readonly ? '檢視醫師' : '編輯醫師') : '新增醫師'"
+    :bordered="false"
+  >
+    <DoctorProfileForm
+      v-model="model"
+      :fields="fields"
+      :readonly="readonly"
+      :disabledIsMember="disabledIsMember"
+    >
       <template v-if="store.isAdminUp" #basic-extra>
         <n-form-item-gi label="狀態">
           <n-select v-model:value="model.status" :options="statusOptions" />

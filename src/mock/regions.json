@@ -1,0 +1,434 @@
+[
+  {
+    "code": "AL",
+    "enName": "Alabama",
+    "chName": "阿拉巴馬州",
+    "country": "USA"
+  },
+  {
+    "code": "AK",
+    "enName": "Alaska",
+    "chName": "阿拉斯加州",
+    "country": "USA"
+  },
+  {
+    "code": "AZ",
+    "enName": "Arizona",
+    "chName": "亞利桑那州",
+    "country": "USA"
+  },
+  {
+    "code": "AR",
+    "enName": "Arkansas",
+    "chName": "阿肯色州",
+    "country": "USA"
+  },
+  {
+    "code": "CA",
+    "enName": "California",
+    "chName": "加州",
+    "country": "USA"
+  },
+  {
+    "code": "CO",
+    "enName": "Colorado",
+    "chName": "科羅拉多州",
+    "country": "USA"
+  },
+  {
+    "code": "CT",
+    "enName": "Connecticut",
+    "chName": "康州",
+    "country": "USA"
+  },
+  {
+    "code": "DE",
+    "enName": "Delaware",
+    "chName": "特拉華州",
+    "country": "USA"
+  },
+  {
+    "code": "FL",
+    "enName": "Florida",
+    "chName": "佛羅里達州",
+    "country": "USA"
+  },
+  {
+    "code": "GA",
+    "enName": "Georgia",
+    "chName": "喬治亞州",
+    "country": "USA"
+  },
+  {
+    "code": "HI",
+    "enName": "Hawaii",
+    "chName": "夏威夷州",
+    "country": "USA"
+  },
+  {
+    "code": "ID",
+    "enName": "Idaho",
+    "chName": "愛達荷州",
+    "country": "USA"
+  },
+  {
+    "code": "IL",
+    "enName": "Illinois",
+    "chName": "伊利諾州",
+    "country": "USA"
+  },
+  {
+    "code": "IN",
+    "enName": "Indiana",
+    "chName": "印第安納州",
+    "country": "USA"
+  },
+  {
+    "code": "IA",
+    "enName": "Iowa",
+    "chName": "愛荷華州",
+    "country": "USA"
+  },
+  {
+    "code": "KS",
+    "enName": "Kansas",
+    "chName": "堪薩斯州",
+    "country": "USA"
+  },
+  {
+    "code": "KY",
+    "enName": "Kentucky",
+    "chName": "肯塔基州",
+    "country": "USA"
+  },
+  {
+    "code": "LA",
+    "enName": "Louisiana",
+    "chName": "路易斯安那州",
+    "country": "USA"
+  },
+  {
+    "code": "ME",
+    "enName": "Maine",
+    "chName": "緬因州",
+    "country": "USA"
+  },
+  {
+    "code": "MD",
+    "enName": "Maryland",
+    "chName": "馬里蘭州",
+    "country": "USA"
+  },
+  {
+    "code": "MA",
+    "enName": "Massachusetts",
+    "chName": "麻薩諸塞州",
+    "country": "USA"
+  },
+  {
+    "code": "MI",
+    "enName": "Michigan",
+    "chName": "密西根州",
+    "country": "USA"
+  },
+  {
+    "code": "MN",
+    "enName": "Minnesota",
+    "chName": "明尼蘇達州",
+    "country": "USA"
+  },
+  {
+    "code": "MS",
+    "enName": "Mississippi",
+    "chName": "密西西比州",
+    "country": "USA"
+  },
+  {
+    "code": "MO",
+    "enName": "Missouri",
+    "chName": "密蘇里州",
+    "country": "USA"
+  },
+  {
+    "code": "MT",
+    "enName": "Montana",
+    "chName": "蒙大拿州",
+    "country": "USA"
+  },
+  {
+    "code": "NE",
+    "enName": "Nebraska",
+    "chName": "內布拉斯加州",
+    "country": "USA"
+  },
+  {
+    "code": "NV",
+    "enName": "Nevada",
+    "chName": "內華達州",
+    "country": "USA"
+  },
+  {
+    "code": "NH",
+    "enName": "New Hampshire",
+    "chName": "新罕布什爾州",
+    "country": "USA"
+  },
+  {
+    "code": "NJ",
+    "enName": "New Jersey",
+    "chName": "新澤西州",
+    "country": "USA"
+  },
+  {
+    "code": "NM",
+    "enName": "New Mexico",
+    "chName": "新墨西哥州",
+    "country": "USA"
+  },
+  {
+    "code": "NY",
+    "enName": "New York",
+    "chName": "紐約州",
+    "country": "USA"
+  },
+  {
+    "code": "NC",
+    "enName": "North Carolina",
+    "chName": "北卡羅來納州",
+    "country": "USA"
+  },
+  {
+    "code": "ND",
+    "enName": "North Dakota",
+    "chName": "北達科他州",
+    "country": "USA"
+  },
+  {
+    "code": "OH",
+    "enName": "Ohio",
+    "chName": "俄亥俄州",
+    "country": "USA"
+  },
+  {
+    "code": "OK",
+    "enName": "Oklahoma",
+    "chName": "奧克拉荷馬州",
+    "country": "USA"
+  },
+  {
+    "code": "OR",
+    "enName": "Oregon",
+    "chName": "俄勒岡州",
+    "country": "USA"
+  },
+  {
+    "code": "PA",
+    "enName": "Pennsylvania",
+    "chName": "賓州",
+    "country": "USA"
+  },
+  {
+    "code": "RI",
+    "enName": "Rhode Island",
+    "chName": "羅德島州",
+    "country": "USA"
+  },
+  {
+    "code": "SC",
+    "enName": "South Carolina",
+    "chName": "南卡羅來納州",
+    "country": "USA"
+  },
+  {
+    "code": "SD",
+    "enName": "South Dakota",
+    "chName": "南達科他州",
+    "country": "USA"
+  },
+  {
+    "code": "TN",
+    "enName": "Tennessee",
+    "chName": "田納西州",
+    "country": "USA"
+  },
+  {
+    "code": "TX",
+    "enName": "Texas",
+    "chName": "德州",
+    "country": "USA"
+  },
+  {
+    "code": "UT",
+    "enName": "Utah",
+    "chName": "猶他州",
+    "country": "USA"
+  },
+  {
+    "code": "VT",
+    "enName": "Vermont",
+    "chName": "佛蒙特州",
+    "country": "USA"
+  },
+  {
+    "code": "VA",
+    "enName": "Virginia",
+    "chName": "維吉尼亞州",
+    "country": "USA"
+  },
+  {
+    "code": "WA",
+    "enName": "Washington",
+    "chName": "華盛頓州",
+    "country": "USA"
+  },
+  {
+    "code": "WV",
+    "enName": "West Virginia",
+    "chName": "西維吉尼亞州",
+    "country": "USA"
+  },
+  {
+    "code": "WI",
+    "enName": "Wisconsin",
+    "chName": "威斯康辛州",
+    "country": "USA"
+  },
+  {
+    "code": "WY",
+    "enName": "Wyoming",
+    "chName": "懷俄明州",
+    "country": "USA"
+  },
+  {
+    "code": "taipei",
+    "enName": "Taipei",
+    "chName": "台北市",
+    "country": "Taiwan"
+  },
+  {
+    "code": "newtaipei",
+    "enName": "New Taipei",
+    "chName": "新北市",
+    "country": "Taiwan"
+  },
+  {
+    "code": "taoyuan",
+    "enName": "Taoyuan",
+    "chName": "桃園市",
+    "country": "Taiwan"
+  },
+  {
+    "code": "taichung",
+    "enName": "Taichung",
+    "chName": "台中市",
+    "country": "Taiwan"
+  },
+  {
+    "code": "changhua",
+    "enName": "Changhua",
+    "chName": "彰化縣",
+    "country": "Taiwan"
+  },
+  {
+    "code": "nantou",
+    "enName": "Nantou",
+    "chName": "南投縣",
+    "country": "Taiwan"
+  },
+  {
+    "code": "yunlin",
+    "enName": "Yunlin",
+    "chName": "雲林縣",
+    "country": "Taiwan"
+  },
+  {
+    "code": "chiayi_county",
+    "enName": "Chiayi County",
+    "chName": "嘉義縣",
+    "country": "Taiwan"
+  },
+  {
+    "code": "chiayi_city",
+    "enName": "Chiayi City",
+    "chName": "嘉義市",
+    "country": "Taiwan"
+  },
+  {
+    "code": "tainan",
+    "enName": "Tainan",
+    "chName": "台南市",
+    "country": "Taiwan"
+  },
+  {
+    "code": "kaohsiung",
+    "enName": "Kaohsiung",
+    "chName": "高雄市",
+    "country": "Taiwan"
+  },
+  {
+    "code": "pingtung",
+    "enName": "Pingtung",
+    "chName": "屏東縣",
+    "country": "Taiwan"
+  },
+  {
+    "code": "hualien",
+    "enName": "Hualien",
+    "chName": "花蓮縣",
+    "country": "Taiwan"
+  },
+  {
+    "code": "taitung",
+    "enName": "Taitung",
+    "chName": "台東縣",
+    "country": "Taiwan"
+  },
+  {
+    "code": "yilan",
+    "enName": "Yilan",
+    "chName": "宜蘭縣",
+    "country": "Taiwan"
+  },
+  {
+    "code": "miaoli",
+    "enName": "Miaoli",
+    "chName": "苗栗縣",
+    "country": "Taiwan"
+  },
+  {
+    "code": "hsinchu_county",
+    "enName": "Hsinchu County",
+    "chName": "新竹縣",
+    "country": "Taiwan"
+  },
+  {
+    "code": "hsinchu_city",
+    "enName": "Hsinchu City",
+    "chName": "新竹市",
+    "country": "Taiwan"
+  },
+  {
+    "code": "keelung",
+    "enName": "Keelung",
+    "chName": "基隆市",
+    "country": "Taiwan"
+  },
+  {
+    "code": "penghu",
+    "enName": "Penghu",
+    "chName": "澎湖縣",
+    "country": "Taiwan"
+  },
+  {
+    "code": "lienchiang",
+    "enName": "Lienchiang",
+    "chName": "連江縣",
+    "country": "Taiwan"
+  },
+  {
+    "code": "kinmen",
+    "enName": "Kinmen",
+    "chName": "金門縣",
+    "country": "Taiwan"
+  }
+]

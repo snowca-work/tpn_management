@@ -5,11 +5,14 @@ import type {
   Doctor,
   Role,
   Submission,
+  SurveyConfig,
 } from "@/types";
 import doctorsJson from "@/mock/doctors.json";
 import customFieldsJson from "@/mock/custom-fields.json";
 import submissionsJson from "@/mock/submissions.json";
 import accountsJson from "@/mock/accounts.json";
+import regionsJson from "@/mock/regions.json";
+import surveyConfigJson from "@/mock/survey-config.json";
 
 // 開發環境且未設定後端網址時，使用 src/mock 內的 JSON 資料
 const USE_MOCK = import.meta.env.DEV && !import.meta.env.VITE_API_BASE_URL;
@@ -17,6 +20,13 @@ const mockDoctors = doctorsJson as unknown as Doctor[];
 const mockCustomFields = customFieldsJson as unknown as CustomFieldDefinition[];
 const mockSubmissions = submissionsJson as unknown as Submission[];
 const mockAccounts = accountsJson as unknown as Account[];
+const mockSurveyConfigs = surveyConfigJson as unknown as SurveyConfig[];
+const mockRegions = regionsJson as unknown as Array<{
+  code: string;
+  enName: string;
+  chName: string;
+  country: string;
+}>;
 
 // ---- Auth ----
 export const changePassword = (data: {
@@ -33,7 +43,12 @@ export const createAccount = (data: { username: string; role?: Role }) =>
   request.post("/system/accounts", data);
 export const updateAccount = (
   id: string,
-  data: { username: string; role: Role; isActive: boolean },
+  data: {
+    username: string;
+    role: Role;
+    isActive: boolean;
+    assignedDoctorIds?: string[];
+  },
 ) => {
   if (USE_MOCK) {
     const acc = mockAccounts.find((a) => a.id === id);
@@ -74,6 +89,37 @@ export const updateDoctor = (id: string, data: Partial<Doctor>) =>
 export const deleteDoctor = (id: string) =>
   request.delete(`/admin/doctors/${id}`);
 
+// ---- Profile (member 個人設定) ----
+export interface MyProfile {
+  /** 登入用 Email；初期由審核通過的醫師 Email 自動帶入 */
+  email: string;
+  /** 是否已設定登入密碼 */
+  hasPassword: boolean;
+}
+const mockProfile: { email?: string; hasPassword: boolean } = {
+  hasPassword: false,
+};
+export const getMyProfile = async (
+  doctorId: string | null,
+): Promise<MyProfile> => {
+  if (USE_MOCK) {
+    if (mockProfile.email === undefined) {
+      const d = doctorId ? await getDoctor(doctorId) : undefined;
+      mockProfile.email = d?.mail ?? "";
+    }
+    return { email: mockProfile.email, hasPassword: mockProfile.hasPassword };
+  }
+  return request.get<unknown, MyProfile>("/me/profile");
+};
+export const updateMyProfile = (data: { email: string; password?: string }) => {
+  if (USE_MOCK) {
+    mockProfile.email = data.email;
+    if (data.password) mockProfile.hasPassword = true;
+    return Promise.resolve();
+  }
+  return request.put("/me/profile", data);
+};
+
 // ---- Submissions ----
 export const getSubmissions = () =>
   USE_MOCK
@@ -100,6 +146,22 @@ export const updateCustomField = (
 export const reorderCustomFields = (ids: string[]) =>
   request.patch("/admin/custom-fields/reorder", ids);
 
+// ---- Survey Config ----
+export const getSurveyConfigs = () =>
+  USE_MOCK
+    ? Promise.resolve(mockSurveyConfigs)
+    : request.get<unknown, SurveyConfig[]>("/admin/survey-configs");
+export const getSurveyConfig = async (id: string) => {
+  const list = await getSurveyConfigs();
+  return list.find((s) => s.id === id);
+};
+export const createSurveyConfig = (data: Partial<SurveyConfig>) =>
+  request.post("/admin/survey-configs", data);
+export const updateSurveyConfig = (id: string, data: Partial<SurveyConfig>) =>
+  request.put(`/admin/survey-configs/${id}`, data);
+export const deleteSurveyConfig = (id: string) =>
+  request.delete(`/admin/survey-configs/${id}`);
+
 // ---- Settings ----
 export const getSettings = () =>
   request.get<unknown, Record<string, Record<string, unknown>>>(
@@ -107,6 +169,71 @@ export const getSettings = () =>
   );
 export const updateSetting = (key: string, value: Record<string, unknown>) =>
   request.put(`/admin/settings/${key}`, value);
+
+// ---- Regions & Locations ----
+export const getRegions = () => Promise.resolve(mockRegions);
+export interface RegionGroup {
+  type: "group";
+  label: string;
+  key: string;
+  children: Array<{ label: string; value: string }>;
+}
+export const getRegionSelectOptions = (): RegionGroup[] => {
+  const usa = mockRegions.filter((r) => r.country === "USA");
+  const taiwan = mockRegions.filter((r) => r.country === "Taiwan");
+  return [
+    {
+      type: "group",
+      label: "USA",
+      key: "usa",
+      children: usa.map((r) => ({ label: r.enName, value: r.code })),
+    },
+    {
+      type: "group",
+      label: "Taiwan",
+      key: "taiwan",
+      children: taiwan.map((r) => ({ label: r.chName, value: r.code })),
+    },
+  ];
+};
+
+// Return region codes only for custom-fields.json options (storage format)
+export const getRegionCodes = (country?: "USA" | "Taiwan"): string[] => {
+  const regions = country
+    ? mockRegions.filter((r) => r.country === country)
+    : mockRegions;
+  return regions.map((r) => r.code);
+};
+export const getUSAStateCodes = (): string[] => getRegionCodes("USA");
+export const getTaiwanCountyCodes = (): string[] => getRegionCodes("Taiwan");
+
+// Return region options in Naive UI format: {label, value}
+// language: 'en' shows enName, 'zh' shows chName
+export interface RegionOption {
+  label: string;
+  value: string;
+}
+
+export const getRegionOptions = (
+  language: "en" | "zh" = "en",
+  country?: "USA" | "Taiwan",
+): RegionOption[] => {
+  const regions = country
+    ? mockRegions.filter((r) => r.country === country)
+    : mockRegions;
+  return regions.map((r) => ({
+    label: language === "zh" ? r.chName : r.enName,
+    value: r.code,
+  }));
+};
+
+export const getUSAStateOptions = (
+  language: "en" | "zh" = "en",
+): RegionOption[] => getRegionOptions(language, "USA");
+
+export const getTaiwanCountyOptions = (
+  language: "en" | "zh" = "en",
+): RegionOption[] => getRegionOptions(language, "Taiwan");
 
 // ---- Avatar upload ----
 export const uploadAvatar = (file: Blob) => {

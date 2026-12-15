@@ -9,6 +9,7 @@ import type { UploadFileInfo } from "naive-ui";
 defineProps<{
   fields: CustomFieldDefinition[];
   readonly?: boolean;
+  disabledIsMember?: boolean;
 }>();
 
 const model = defineModel<ProfileFields>({ required: true });
@@ -59,20 +60,23 @@ async function confirmCrop() {
   <n-form label-placement="top">
     <n-grid :cols="2" :x-gap="16">
       <n-form-item-gi label="英文姓名" :required="!readonly">
-        <n-input v-model:value="model.memberNameEn" :readonly="readonly" />
+        <n-input v-model:value="model.memberNameEn" :disabled="readonly" />
       </n-form-item-gi>
       <n-form-item-gi label="中文姓名">
-        <n-input v-model:value="model.memberNameCh" :readonly="readonly" />
+        <n-input v-model:value="model.memberNameCh" :disabled="readonly" />
       </n-form-item-gi>
       <n-form-item-gi label="Email" :required="!readonly">
-        <n-input v-model:value="model.mail" :readonly="readonly" />
+        <n-input v-model:value="model.mail" :disabled="readonly" />
       </n-form-item-gi>
 
       <!-- 各頁面專屬欄位（例如狀態、送出時間），插在 Email 之後 -->
       <slot name="basic-extra" />
 
       <n-form-item-gi label="是否為會員">
-        <n-switch v-model:value="model.isMember" :disabled="readonly" />
+        <n-switch
+          v-model:value="model.isMember"
+          :disabled="readonly || disabledIsMember"
+        />
       </n-form-item-gi>
       <n-form-item-gi label="華裔背景 (descent)">
         <n-switch v-model:value="model.descent" :disabled="readonly" />
@@ -97,7 +101,7 @@ async function confirmCrop() {
       <slot name="avatar-extra" />
     </n-grid>
 
-    <n-divider>動態欄位</n-divider>
+    <n-divider />
     <DynamicFieldsForm
       v-model="customData"
       :fields="fields"

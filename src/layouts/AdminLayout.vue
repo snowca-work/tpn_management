@@ -1,10 +1,17 @@
 <script setup lang="ts">
 import { useAppStore } from "@/stores/useAppStore";
+import { useLanguageStore, type Language } from "@/stores/useLanguageStore";
 import { ROLE_LABEL } from "@/utils/permission";
 
 const store = useAppStore();
+const languageStore = useLanguageStore();
 const route = useRoute();
 const router = useRouter();
+
+const languageOptions = [
+  { label: "English", value: "en" as Language },
+  { label: "繁體中文", value: "zh" as Language },
+];
 
 const menus = computed(() => {
   const items = [{ label: "醫師管理", key: "/doctors" }];
@@ -13,10 +20,13 @@ const menus = computed(() => {
     items.push(
       { label: "待審核申請", key: "/submissions" },
       { label: "自訂欄位", key: "/custom-fields" },
+      { label: "問卷設定", key: "/survey-config" },
       { label: "全站設定", key: "/settings" },
       { label: "身分管理", key: "/accounts" },
     );
   }
+  // 身分為 member 時顯示個人設定
+  if (store.isMember) items.push({ label: "個人設定", key: "/profile" });
   return items;
 });
 
@@ -40,11 +50,19 @@ function logout() {
           @update:value="(key: string) => router.push(key)"
         />
         <div class="flex shrink-0 flex-col gap-3 border-t border-gray-200 p-4">
-          <div class="flex items-center justify-between">
+          <div class="flex flex-col gap-2">
             <span class="text-sm text-gray-500">目前身分</span>
             <n-tag :type="store.isSystem ? 'warning' : 'info'">
               {{ store.userRole ? ROLE_LABEL[store.userRole] : "" }}
             </n-tag>
+          </div>
+          <div class="flex flex-col gap-2">
+            <span class="text-sm text-gray-500">語言</span>
+            <n-select
+              :value="languageStore.language"
+              :options="languageOptions"
+              @update:value="languageStore.setLanguage"
+            />
           </div>
           <n-button block @click="logout">登出</n-button>
         </div>

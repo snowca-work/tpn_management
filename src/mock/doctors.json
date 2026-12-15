@@ -35,7 +35,7 @@
       "address": "600 South Taylor Avenue, St. Louis, MO 63110\n1600 South Brentwood Boulevard, Brentwood, MO 63144, Suite: 600",
       "activeInUSA": true,
       "activeLists": ["Licensed Psychologist"],
-      "activeLicensed": ["California", "Missouri"],
+      "activeLicensed": ["CA", "MO"],
       "interstate_compact": [
         "Psychology Interjurisdictional Compact (PSYPACT)."
       ],
@@ -47,5 +47,108 @@
     },
     "createdAt": "2024-07-10T15:23:40.000Z",
     "updatedAt": "2024-07-10T15:23:40.000Z"
+  },
+  {
+    "id": "7c1b5a40-3f6e-4a7e-9d1a-0c2f6b8e0003",
+    "memberNameEn": "Frank Wang, Ph.D.",
+    "memberNameCh": "王亮堯",
+    "avatarUrl": "https://drive.google.com/thumbnail?id=1VCbUXJqX88osG9t3QHAtlv70ku5fBwb9&sz=w300",
+    "mail": "frank@thrivecounselingcoaching.com",
+    "isMember": true,
+    "descent": true,
+    "status": "published",
+    "customData": {
+      "pronouns": "He, Him, His",
+      "website": "https://www.drfrankwang.com/",
+      "served": ["Adults"],
+      "language": ["English", "Mandarin"],
+      "areas": [
+        "Anxiety",
+        "Consultation",
+        "Couples/intimate relationship",
+        "Cultural Identity",
+        "Family of origin",
+        "Grief and loss",
+        "Immigration/ immigrant family issues",
+        "International students",
+        "Interpersonal relationships",
+        "Lifestyle and health promotion",
+        "Self-esteem",
+        "Spirituality",
+        "Stress",
+        "Sleep, insomnia and circadian rhythm disorders"
+      ],
+      "insurance": true,
+      "sliding_scale": false,
+      "services": "Telehealth visit only",
+      "address": "",
+      "activeInUSA": true,
+      "activeLists": ["Licensed Psychologist"],
+      "activeLicensed": ["FL", "MA", "NY", "WA"],
+      "interstate_compact": [
+        "No, I only provide services in the states in which I hold an active license."
+      ],
+      "licensureTaiwan": false,
+      "activeInTW": [],
+      "servicesInTW": [],
+      "licenseOthers": false,
+      "activeInOthers": ""
+    },
+    "createdAt": "2024-07-11T19:56:58.000Z",
+    "updatedAt": "2024-07-11T19:56:58.000Z"
+  },
+  {
+    "id": "7c1b5a40-3f6e-4a7e-9d1a-0c2f6b8e0006",
+    "memberNameEn": "Yu-Yun Liu, PhD",
+    "memberNameCh": "劉育妘",
+    "avatarUrl": "https://drive.google.com/thumbnail?id=10hmM57KrB3-gd8NANdJl8Dmuek6ecfVg&sz=w300",
+    "mail": "yuyunliuphd@gmail.com",
+    "isMember": true,
+    "descent": true,
+    "status": "published",
+    "customData": {
+      "pronouns": "She, Her, Hers",
+      "website": "https://wellness.uchicago.edu/about/staff/student-counseling/",
+      "served": ["Adults", "College / Graduate Students"],
+      "language": ["English", "Mandarin"],
+      "areas": [
+        "Anxiety",
+        "Couples/intimate relationship",
+        "Cultural Identity",
+        "Depression",
+        "Eating concerns/feeding/body image",
+        "Family of origin",
+        "Grief and loss",
+        "Immigration/ immigrant family issues",
+        "International students",
+        "Interpersonal relationships",
+        "LGBTQ- related concerns",
+        "Lifestyle and health promotion",
+        "Obesity and weight management",
+        "Self-esteem",
+        "Self-harming behaviors",
+        "Stress",
+        "Suicidal ideation",
+        "Supervision",
+        "Trauma/ PTSD"
+      ],
+      "insurance": false,
+      "sliding_scale": false,
+      "services": "Telehealth visit only",
+      "address": "",
+      "activeInUSA": true,
+      "activeLists": ["Licensed Psychologist"],
+      "activeLicensed": ["IL"],
+      "interstate_compact": [
+        "No, I only provide services in the states in which I hold an active license."
+      ],
+      "licensureTaiwan": true,
+      "activeInTW": ["諮商心理師 Counseling Psychologist"],
+      "servicesInTW": ["暫無在台執業"],
+      "licenseOthers": false,
+      "activeInOthers": ""
+    },
+    "createdAt": "2024-07-26T17:01:39.000Z",
+    "updatedAt": "2024-07-26T17:01:39.000Z"
   }
 ]
