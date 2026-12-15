@@ -1,0 +1,27 @@
+[
+  {
+    "id": "b0000000-0000-4000-8000-000000000001",
+    "username": "system",
+    "role": "system",
+    "isActive": true,
+    "lastLoginAt": "2026-12-14T08:30:00.000Z",
+    "createdAt": "2024-07-01T00:00:00.000Z"
+  },
+  {
+    "id": "b0000000-0000-4000-8000-000000000002",
+    "username": "admin",
+    "role": "admin",
+    "isActive": true,
+    "lastLoginAt": "2026-12-13T02:15:00.000Z",
+    "createdAt": "2024-07-01T00:00:00.000Z"
+  },
+  {
+    "id": "b0000000-0000-4000-8000-000000000003",
+    "username": "member",
+    "role": "member",
+    "isActive": true,
+    "doctorId": "7c1b5a40-3f6e-4a7e-9d1a-0c2f6b8e0001",
+    "lastLoginAt": "2026-12-12T10:00:00.000Z",
+    "createdAt": "2024-07-11T00:00:00.000Z"
+  }
+]

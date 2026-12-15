@@ -1,0 +1,9 @@
+{
+  "common": {
+    "primaryColor": "#4f46e5",
+    "primaryColorHover": "#6366f1",
+    "primaryColorPressed": "#4338ca",
+    "primaryColorSuppl": "#6366f1",
+    "borderRadius": "6px"
+  }
+}

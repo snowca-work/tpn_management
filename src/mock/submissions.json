@@ -1,0 +1,52 @@
+[
+  {
+    "id": "a1b2c3d4-0002-4000-8000-000000000002",
+    "memberNameEn": "Pei-Wen Winnie Ma, PhD",
+    "memberNameCh": "馬培雯",
+    "avatarUrl": "https://drive.google.com/thumbnail?id=1tq6nsWMxjTwqWUazzH2dpSSsfjc7ApfS&sz=w300",
+    "mail": "winniemaphd@pwmpsychologicalservices.com",
+    "isMember": true,
+    "descent": true,
+    "customData": {
+      "pronouns": "She, Her, Hers",
+      "website": "https://www.pwmpsychologicalservices.com/",
+      "served": ["Adults", "College / Graduate Students"],
+      "language": ["English", "Mandarin"],
+      "areas": [
+        "Anxiety",
+        "Cultural Identity",
+        "Depression",
+        "Eating concerns/feeding/body image",
+        "Family of origin",
+        "Immigration/ immigrant family issues",
+        "International students",
+        "Lifestyle and health promotion",
+        "Obesity and weight management",
+        "Self-esteem",
+        "Spirituality",
+        "Stress",
+        "Supervision",
+        "Trauma/ PTSD"
+      ],
+      "insurance": true,
+      "sliding_scale": true,
+      "services": "Telehealth visit only",
+      "address": "",
+      "activeInUSA": true,
+      "activeLists": ["Licensed Psychologist"],
+      "activeLicensed": ["New York", "New Jersey"],
+      "interstate_compact": [
+        "No, I only provide services in the states in which I hold an active license."
+      ],
+      "licensureTaiwan": false,
+      "activeInTW": [],
+      "servicesInTW": [],
+      "licenseOthers": false,
+      "activeInOthers": ""
+    },
+    "reviewStatus": "pending",
+    "rejectReason": null,
+    "reviewedAt": null,
+    "submittedAt": "2024-07-11T03:45:55.000Z"
+  }
+]
