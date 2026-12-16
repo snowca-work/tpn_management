@@ -116,7 +116,9 @@ onMounted(async () => {
 
     <template #action>
       <div class="flex justify-end gap-2">
-        <n-button @click="back">{{ t("submissionDetail.backToList") }}</n-button>
+        <n-button @click="back">{{
+          t("submissionDetail.backToList")
+        }}</n-button>
         <n-button v-if="isPending" type="error" @click="showReject = true">
           {{ t("submissionDetail.reject") }}
         </n-button>

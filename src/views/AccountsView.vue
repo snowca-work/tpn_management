@@ -165,10 +165,8 @@ const columns = computed<DataTableColumns<Account>>(() => [
         (canManage(store.userRole, row.role) || isSelf)
       ) {
         btns.push(
-          h(
-            NButton,
-            { size: "small", onClick: () => openEdit(row) },
-            () => t("common.edit"),
+          h(NButton, { size: "small", onClick: () => openEdit(row) }, () =>
+            t("common.edit"),
           ),
         );
       }

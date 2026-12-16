@@ -145,7 +145,9 @@ onMounted(load);
 
     <FormModal
       v-model:show="showModal"
-      :title="editing ? t('customFields.editTitle') : t('customFields.createTitle')"
+      :title="
+        editing ? t('customFields.editTitle') : t('customFields.createTitle')
+      "
       width="35rem"
       label-width="110"
       :loading="saving"

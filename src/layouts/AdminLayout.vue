@@ -46,7 +46,9 @@ function logout() {
         />
         <div class="flex shrink-0 flex-col gap-3 border-t border-gray-200 p-4">
           <div class="flex flex-col gap-2">
-            <span class="text-sm text-gray-500">{{ t("nav.currentRole") }}</span>
+            <span class="text-sm text-gray-500">{{
+              t("nav.currentRole")
+            }}</span>
             <n-tag :type="store.isSystem ? 'warning' : 'info'">
               {{ store.userRole ? ROLE_LABEL[store.userRole] : "" }}
             </n-tag>

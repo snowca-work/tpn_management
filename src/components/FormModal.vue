@@ -54,7 +54,9 @@ function close() {
     <slot v-else />
     <template #footer>
       <div class="flex justify-end gap-2">
-        <n-button @click="close">{{ cancelText ?? t("common.cancel") }}</n-button>
+        <n-button @click="close">{{
+          cancelText ?? t("common.cancel")
+        }}</n-button>
         <n-button :type="submitType" :loading="loading" @click="emit('submit')">
           {{ submitText ?? t("common.save") }}
         </n-button>

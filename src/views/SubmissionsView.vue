@@ -48,10 +48,8 @@ const columns = computed<DataTableColumns<Submission>>(() => [
     title: t("common.actions"),
     key: "actions",
     render: (r) =>
-      h(
-        NButton,
-        { size: "small", onClick: () => view(r) },
-        () => t("common.view"),
+      h(NButton, { size: "small", onClick: () => view(r) }, () =>
+        t("common.view"),
       ),
   },
 ]);
