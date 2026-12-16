@@ -15,8 +15,8 @@ import accountsJson from "@/mock/accounts.json";
 import regionsJson from "@/mock/regions.json";
 import surveyConfigJson from "@/mock/survey-config.json";
 
-// 開發環境且未設定後端網址時，使用 src/mock 內的 JSON 資料
-const USE_MOCK = import.meta.env.DEV && !import.meta.env.VITE_API_BASE_URL;
+// 由 .env.dev / .env.prd 的 VITE_USE_MOCK 控制：true 時使用 src/mock 內的 JSON 資料
+const USE_MOCK = import.meta.env.VITE_USE_MOCK === "true";
 const mockDoctors = doctorsJson as unknown as Doctor[];
 const mockCustomFields = customFieldsJson as unknown as CustomFieldDefinition[];
 const mockSubmissions = submissionsJson as unknown as Submission[];

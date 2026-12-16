@@ -4,8 +4,11 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vue-tsc -b && vite build",
+    "dev": "vite --mode dev",
+    "build": "vue-tsc -b && vite build --mode prd",
+    "build:dev": "vue-tsc -b && vite build --mode dev",
+    "build:prd": "vue-tsc -b && vite build --mode prd",
+    "build:ci": "node -e \"const m=process.env.WORKERS_CI_BRANCH==='main'?'prd':'dev';require('child_process').execSync('npx vue-tsc -b && npx vite build --mode '+m,{stdio:'inherit'})\"",
     "preview": "vite preview"
   },
   "dependencies": {

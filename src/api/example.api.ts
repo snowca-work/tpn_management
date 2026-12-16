@@ -55,7 +55,7 @@ function devLogin(data: LoginPayload): Promise<{ token: string }> {
 }
 
 export function login(data: LoginPayload) {
-  if (import.meta.env.DEV && !import.meta.env.VITE_API_BASE_URL) {
+  if (!import.meta.env.VITE_API_BASE_URL) {
     return devLogin(data);
   }
   return request.post<unknown, { token: string }>("/auth/login", data);
