@@ -1,4 +1,4 @@
-# 醫師資料 CSV 匯入匯出功能 - 實現總結
+﻿# 醫師資料 CSV 匯入匯出功能 - 實現總結
 
 ## ✅ 已完成的功能
 
@@ -60,7 +60,7 @@ function parseCSVLine(line: string): string[];
 - 自動轉換布林值（true/false）
 - 自動處理空值
 
-#### 2. `src/views/DoctorsView.vue`
+#### 2. `src/views/DoctorListView.vue`
 
 新增功能和狀態管理：
 
@@ -268,7 +268,7 @@ Jane Smith,簡·史密斯,jane@example.com,true,true,She/Her,https://jane.com,"A
 | 檔案                          | 功能                     |
 | ----------------------------- | ------------------------ |
 | `src/utils/csv.ts`            | CSV 解析、下載、範本生成 |
-| `src/views/DoctorsView.vue`   | UI 和業務邏輯            |
+| `src/views/DoctorListView.vue`   | UI 和業務邏輯            |
 | `src/api/admin.api.ts`        | 醫師 CRUD API            |
 | `src/types/index.ts`          | 型別定義                 |
 | `DOCTOR_CSV_IMPORT_EXPORT.md` | 詳細使用說明             |

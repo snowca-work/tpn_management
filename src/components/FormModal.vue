@@ -15,8 +15,8 @@ withDefaults(
   {
     width: "28rem",
     loading: false,
-    submitText: "儲存",
-    cancelText: "取消",
+    submitText: undefined,
+    cancelText: undefined,
     submitType: "primary",
     labelWidth: 80,
     useForm: true,
@@ -27,6 +27,8 @@ const emit = defineEmits<{
   (e: "update:show", value: boolean): void;
   (e: "submit"): void;
 }>();
+
+const { t } = useI18n();
 
 function close() {
   emit("update:show", false);
@@ -52,9 +54,9 @@ function close() {
     <slot v-else />
     <template #footer>
       <div class="flex justify-end gap-2">
-        <n-button @click="close">{{ cancelText }}</n-button>
+        <n-button @click="close">{{ cancelText ?? t("common.cancel") }}</n-button>
         <n-button :type="submitType" :loading="loading" @click="emit('submit')">
-          {{ submitText }}
+          {{ submitText ?? t("common.save") }}
         </n-button>
       </div>
     </template>

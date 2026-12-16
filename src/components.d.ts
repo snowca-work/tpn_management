@@ -13,6 +13,7 @@ declare module 'vue' {
   export interface GlobalComponents {
     CsvImportExportToolbar: typeof import('./components/CsvImportExportToolbar.vue')['default']
     DoctorProfileForm: typeof import('./components/DoctorProfileForm.vue')['default']
+    DynamicFieldInput: typeof import('./components/DynamicFieldInput.vue')['default']
     DynamicFieldsForm: typeof import('./components/DynamicFieldsForm.vue')['default']
     FormModal: typeof import('./components/FormModal.vue')['default']
     LanguageSwitcher: typeof import('./components/LanguageSwitcher.vue')['default']
@@ -51,5 +52,7 @@ declare module 'vue' {
     RouterView: typeof import('vue-router')['RouterView']
     StatusTag: typeof import('./components/StatusTag.vue')['default']
     SurveyConfigModal: typeof import('./components/SurveyConfigModal.vue')['default']
+    SurveyFieldEditor: typeof import('./components/survey/SurveyFieldEditor.vue')['default']
+    SurveyList: typeof import('./components/survey/SurveyList.vue')['default']
   }
 }

@@ -13,19 +13,23 @@ const emit = defineEmits<{
   (e: "template"): void;
   (e: "import", options: { file: { file: File | null } }): void;
 }>();
+
+const { t } = useI18n();
 </script>
 
 <template>
   <div class="flex gap-x-2">
-    <n-button @click="emit('export')">匯出 CSV</n-button>
-    <n-button @click="emit('template')">下載範本</n-button>
+    <n-button @click="emit('export')">{{ t("csv.export") }}</n-button>
+    <n-button @click="emit('template')">{{ t("csv.template") }}</n-button>
     <n-upload
       accept=".csv"
       :show-file-list="false"
       :default-upload="false"
       @change="(o: { file: { file: File | null } }) => emit('import', o)"
     >
-      <n-button :loading="importing">{{ importText ?? "匯入資料" }}</n-button>
+      <n-button :loading="importing">{{
+        importText ?? t("csv.import")
+      }}</n-button>
     </n-upload>
     <slot />
   </div>

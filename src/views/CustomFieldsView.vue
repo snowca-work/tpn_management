@@ -15,6 +15,7 @@ import {
 import type { CustomFieldDefinition } from "@/types";
 
 const message = useMessage();
+const { t } = useI18n();
 const list = ref<CustomFieldDefinition[]>([]);
 const showModal = ref(false);
 const editing = ref<string | null>(null);
@@ -73,14 +74,14 @@ function openEdit(f: CustomFieldDefinition) {
 
 async function save() {
   if (!form.value.fieldKey || !form.value.label) {
-    message.warning("請填寫欄位 Key 與名稱");
+    message.warning(t("customFields.keyRequired"));
     return;
   }
   saving.value = true;
   try {
     if (editing.value) await updateCustomField(editing.value, form.value);
     else await createCustomField(form.value);
-    message.success("已儲存");
+    message.success(t("common.saved"));
     showModal.value = false;
     load();
   } finally {
@@ -95,16 +96,18 @@ async function toggleActive(f: CustomFieldDefinition, v: boolean) {
 
 async function onReorder() {
   await reorderCustomFields(list.value.map((f) => f.id));
-  message.success("排序已更新");
+  message.success(t("customFields.reordered"));
 }
 
 onMounted(load);
 </script>
 
 <template>
-  <n-card title="全局自訂欄位">
+  <n-card :title="t('customFields.title')">
     <template #header-extra>
-      <n-button type="primary" @click="openCreate">新增欄位</n-button>
+      <n-button type="primary" @click="openCreate">{{
+        t("customFields.add")
+      }}</n-button>
     </template>
     <draggable
       v-model="list"
@@ -123,66 +126,71 @@ onMounted(load);
               {{ element.section }}
             </div>
           </div>
-          <n-tag v-if="element.isRequired" size="small" type="error"
-            >必填</n-tag
-          >
-          <n-tag v-if="element.isFilterable" size="small" type="info"
-            >篩選器</n-tag
-          >
+          <n-tag v-if="element.isRequired" size="small" type="error">{{
+            t("common.required")
+          }}</n-tag>
+          <n-tag v-if="element.isFilterable" size="small" type="info">{{
+            t("customFields.filterBadge")
+          }}</n-tag>
           <n-switch
             :value="element.isActive"
             @update:value="(v: boolean) => toggleActive(element, v)"
           />
-          <n-button size="small" @click="openEdit(element)">編輯</n-button>
+          <n-button size="small" @click="openEdit(element)">{{
+            t("common.edit")
+          }}</n-button>
         </div>
       </template>
     </draggable>
 
     <FormModal
       v-model:show="showModal"
-      :title="editing ? '編輯欄位' : '新增欄位'"
+      :title="editing ? t('customFields.editTitle') : t('customFields.createTitle')"
       width="35rem"
       label-width="110"
       :loading="saving"
       @submit="save"
     >
-      <n-form-item label="欄位 Key">
+      <n-form-item :label="t('customFields.fieldKey')">
         <n-input v-model:value="form.fieldKey" :disabled="!!editing" />
       </n-form-item>
-      <n-form-item label="顯示名稱">
+      <n-form-item :label="t('customFields.label')">
         <n-input v-model:value="form.label" />
       </n-form-item>
-      <n-form-item label="分區">
+      <n-form-item :label="t('customFields.section')">
         <n-select v-model:value="form.section" :options="sectionOptions" />
       </n-form-item>
-      <n-form-item label="欄位型別">
+      <n-form-item :label="t('customFields.type')">
         <n-select v-model:value="form.fieldType" :options="typeOptions" />
       </n-form-item>
-      <n-form-item v-if="hasOptions" label="選項">
+      <n-form-item v-if="hasOptions" :label="t('customFields.options')">
         <n-dynamic-tags
           v-model:value="formOptions"
-          placeholder="添加選項或使用 optionsSource"
+          :placeholder="t('customFields.optionsPlaceholder')"
         />
         <div class="mt-2 text-xs text-gray-500">
-          使用 optionsSource 時可留空；支援值：usa_states、taiwan_counties
+          {{ t("customFields.optionsHint") }}
         </div>
       </n-form-item>
-      <n-form-item label="Placeholder">
+      <n-form-item :label="t('customFields.placeholder')">
         <n-input v-model:value="form.placeholder" />
       </n-form-item>
-      <n-form-item label="必填">
+      <n-form-item :label="t('customFields.required')">
         <n-switch v-model:value="form.isRequired" />
       </n-form-item>
-      <n-form-item label="顯示於表單">
+      <n-form-item :label="t('customFields.showInForm')">
         <n-switch v-model:value="form.showInForm" />
       </n-form-item>
-      <n-form-item label="前台顯示">
+      <n-form-item :label="t('customFields.isPublic')">
         <n-switch v-model:value="form.isPublic" />
       </n-form-item>
-      <n-form-item label="作為篩選器">
+      <n-form-item :label="t('customFields.isFilterable')">
         <n-switch v-model:value="form.isFilterable" />
       </n-form-item>
-      <n-form-item v-if="form.isFilterable" label="篩選器分類">
+      <n-form-item
+        v-if="form.isFilterable"
+        :label="t('customFields.filterGroup')"
+      >
         <n-input v-model:value="form.filterGroup" />
       </n-form-item>
     </FormModal>

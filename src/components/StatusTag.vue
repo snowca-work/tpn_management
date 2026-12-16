@@ -7,13 +7,14 @@ const props = defineProps<{
   size?: "tiny" | "small" | "medium" | "large";
 }>();
 
-const meta = computed<StatusMeta>(
-  () =>
-    props.map[String(props.value)] ?? {
-      label: String(props.value),
-      type: "default",
-    },
-);
+const { t } = useI18n();
+
+const meta = computed(() => {
+  const m = props.map[String(props.value)];
+  return m
+    ? { label: t(m.labelKey), type: m.type }
+    : { label: String(props.value), type: "default" as const };
+});
 </script>
 
 <template>

@@ -1,4 +1,4 @@
-# 醫師資料 CSV 匯入匯出功能說明
+﻿# 醫師資料 CSV 匯入匯出功能說明
 
 ## 📋 功能概述
 
@@ -233,7 +233,7 @@ He/Him,Adolescents
 
 | 檔案路徑                    | 說明                              |
 | --------------------------- | --------------------------------- |
-| `src/views/DoctorsView.vue` | 醫師管理頁面                      |
+| `src/views/DoctorListView.vue` | 醫師管理頁面                      |
 | `src/utils/csv.ts`          | CSV 解析和下載工具函數            |
 | `src/api/admin.api.ts`      | API 調用                          |
 | `src/types/index.ts`        | 型別定義（Doctor、ProfileFields） |

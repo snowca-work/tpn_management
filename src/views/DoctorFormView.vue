@@ -14,6 +14,7 @@ const store = useAppStore();
 const route = useRoute();
 const router = useRouter();
 const message = useMessage();
+const { t } = useI18n();
 
 const id = computed(() => route.params.id as string | undefined);
 // member 僅能編輯自己的資料，其餘唯讀
@@ -36,18 +37,18 @@ const model = ref<Partial<Doctor>>({
   customData: {},
 });
 
-const statusOptions = toOptions(DOCTOR_STATUS);
+const statusOptions = computed(() => toOptions(DOCTOR_STATUS, t));
 
 async function save() {
   if (!model.value.memberNameEn || !model.value.mail) {
-    message.warning("請填寫英文姓名與 Email");
+    message.warning(t("doctors.requiredHint"));
     return;
   }
   saving.value = true;
   try {
     if (id.value) await updateDoctor(id.value, model.value);
     else await createDoctor(model.value);
-    message.success("已儲存");
+    message.success(t("common.saved"));
     router.push("/doctors");
   } finally {
     saving.value = false;
@@ -65,7 +66,13 @@ onMounted(async () => {
 
 <template>
   <n-card
-    :title="id ? (readonly ? '檢視醫師' : '編輯醫師') : '新增醫師'"
+    :title="
+      id
+        ? readonly
+          ? t('doctors.viewTitle')
+          : t('doctors.editTitle')
+        : t('doctors.createTitle')
+    "
     :bordered="false"
   >
     <DoctorProfileForm
@@ -75,7 +82,7 @@ onMounted(async () => {
       :disabledIsMember="disabledIsMember"
     >
       <template v-if="store.isAdminUp" #basic-extra>
-        <n-form-item-gi label="狀態">
+        <n-form-item-gi :label="t('common.status')">
           <n-select v-model:value="model.status" :options="statusOptions" />
         </n-form-item-gi>
       </template>
@@ -84,7 +91,7 @@ onMounted(async () => {
     <template #action>
       <div class="flex justify-end gap-2">
         <n-button @click="router.back()">{{
-          readonly ? "返回" : "取消"
+          readonly ? t("common.back") : t("common.cancel")
         }}</n-button>
         <n-button
           v-if="!readonly"
@@ -92,7 +99,7 @@ onMounted(async () => {
           :loading="saving"
           @click="save"
         >
-          儲存
+          {{ t("common.save") }}
         </n-button>
       </div>
     </template>

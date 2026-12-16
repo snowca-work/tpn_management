@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { CustomFieldDefinition } from "@/types";
+import DynamicFieldInput from "@/components/DynamicFieldInput.vue";
 import { getFieldOptionsSync } from "@/utils/fieldOptions";
 import { useLanguageStore } from "@/stores/useLanguageStore";
 
@@ -92,50 +93,11 @@ function getFieldOptions(field: CustomFieldDefinition) {
       :required="f.isRequired"
       :span="f.fieldType === 'textarea' ? 2 : 1"
     >
-      <n-switch
-        v-if="f.fieldType === 'boolean'"
-        :value="!!model[f.fieldKey]"
-        :disabled="readonly"
-        @update:value="(v: boolean) => set(f.fieldKey, v)"
-      />
-      <n-radio-group
-        v-else-if="f.fieldType === 'radio'"
-        :value="String(model[f.fieldKey] ?? '')"
-        :disabled="readonly"
-        @update:value="(v: string) => set(f.fieldKey, v === 'true')"
-      >
-        <n-space>
-          <n-radio
-            v-for="opt in getFieldOptions(f)"
-            :key="opt.value"
-            :value="opt.value"
-            :label="opt.label"
-          />
-        </n-space>
-      </n-radio-group>
-      <n-select
-        v-else-if="f.fieldType === 'select'"
-        :value="(model[f.fieldKey] as string) ?? null"
-        :options="getFieldOptions(f) as any"
-        :disabled="readonly"
-        :clearable="!readonly"
-        @update:value="(v: string) => set(f.fieldKey, v)"
-      />
-      <n-select
-        v-else-if="f.fieldType === 'multiselect'"
-        multiple
-        :value="(model[f.fieldKey] as string[]) ?? []"
-        :options="getFieldOptions(f) as any"
-        :disabled="readonly"
-        @update:value="(v: string[]) => set(f.fieldKey, v)"
-      />
-      <n-input
-        v-else
-        :type="f.fieldType === 'textarea' ? 'textarea' : 'text'"
-        :value="(model[f.fieldKey] as string) ?? ''"
-        :placeholder="readonly ? '' : (f.placeholder ?? '')"
-        :disabled="readonly"
-        @update:value="(v: string) => set(f.fieldKey, v)"
+      <DynamicFieldInput
+        :model-value="model[f.fieldKey]"
+        :field="f"
+        :readonly="readonly"
+        @update:model-value="(v: unknown) => set(f.fieldKey, v)"
       />
     </n-form-item-gi>
   </n-grid>
@@ -192,50 +154,11 @@ function getFieldOptions(field: CustomFieldDefinition) {
             :required="dep.isRequired"
             :span="dep.fieldType === 'textarea' ? 2 : 1"
           >
-            <n-switch
-              v-if="dep.fieldType === 'boolean'"
-              :value="!!model[dep.fieldKey]"
-              :disabled="readonly"
-              @update:value="(v: boolean) => set(dep.fieldKey, v)"
-            />
-            <n-radio-group
-              v-else-if="dep.fieldType === 'radio'"
-              :value="String(model[dep.fieldKey] ?? '')"
-              :disabled="readonly"
-              @update:value="(v: string) => set(dep.fieldKey, v === 'true')"
-            >
-              <n-space>
-                <n-radio
-                  v-for="opt in getFieldOptions(dep)"
-                  :key="opt.value"
-                  :value="opt.value"
-                  :label="opt.label"
-                />
-              </n-space>
-            </n-radio-group>
-            <n-select
-              v-else-if="dep.fieldType === 'select'"
-              :value="(model[dep.fieldKey] as string) ?? null"
-              :options="getFieldOptions(dep) as any"
-              :disabled="readonly"
-              :clearable="!readonly"
-              @update:value="(v: string) => set(dep.fieldKey, v)"
-            />
-            <n-select
-              v-else-if="dep.fieldType === 'multiselect'"
-              multiple
-              :value="(model[dep.fieldKey] as string[]) ?? []"
-              :options="getFieldOptions(dep) as any"
-              :disabled="readonly"
-              @update:value="(v: string[]) => set(dep.fieldKey, v)"
-            />
-            <n-input
-              v-else
-              :type="dep.fieldType === 'textarea' ? 'textarea' : 'text'"
-              :value="(model[dep.fieldKey] as string) ?? ''"
-              :placeholder="readonly ? '' : (dep.placeholder ?? '')"
-              :disabled="readonly"
-              @update:value="(v: string) => set(dep.fieldKey, v)"
+            <DynamicFieldInput
+              :model-value="model[dep.fieldKey]"
+              :field="dep"
+              :readonly="readonly"
+              @update:model-value="(v: unknown) => set(dep.fieldKey, v)"
             />
           </n-form-item-gi>
         </n-grid>

@@ -6,21 +6,22 @@ import { ROLE_LABEL } from "@/utils/permission";
 const store = useAppStore();
 const route = useRoute();
 const router = useRouter();
+const { t } = useI18n();
 
 const menus = computed(() => {
-  const items = [{ label: "醫師管理", key: "/doctors" }];
+  const items = [{ label: t("nav.doctors"), key: "/doctors" }];
   // member 僅能使用醫師管理；admin 以上才有其他選單
   if (store.isAdminUp) {
     items.push(
-      { label: "待審核申請", key: "/submissions" },
-      { label: "自訂欄位", key: "/custom-fields" },
-      { label: "問卷設定", key: "/survey-config" },
-      { label: "全站設定", key: "/settings" },
-      { label: "身分管理", key: "/accounts" },
+      { label: t("nav.submissions"), key: "/submissions" },
+      { label: t("nav.customFields"), key: "/custom-fields" },
+      { label: t("nav.surveyConfig"), key: "/survey-config" },
+      { label: t("nav.settings"), key: "/settings" },
+      { label: t("nav.accounts"), key: "/accounts" },
     );
   }
   // 身分為 member 時顯示個人設定
-  if (store.isMember) items.push({ label: "個人設定", key: "/profile" });
+  if (store.isMember) items.push({ label: t("nav.profile"), key: "/profile" });
   return items;
 });
 
@@ -36,7 +37,7 @@ function logout() {
   <n-layout class="h-full" has-sider position="absolute">
     <n-layout-sider bordered :width="200" :native-scrollbar="false">
       <div class="flex h-full flex-col">
-        <div class="p-4 text-lg font-bold">心理師名錄後台</div>
+        <div class="p-4 text-lg font-bold">{{ t("nav.appTitle") }}</div>
         <n-menu
           class="min-h-0 flex-1 overflow-y-auto"
           :value="active"
@@ -45,16 +46,16 @@ function logout() {
         />
         <div class="flex shrink-0 flex-col gap-3 border-t border-gray-200 p-4">
           <div class="flex flex-col gap-2">
-            <span class="text-sm text-gray-500">目前身分</span>
+            <span class="text-sm text-gray-500">{{ t("nav.currentRole") }}</span>
             <n-tag :type="store.isSystem ? 'warning' : 'info'">
               {{ store.userRole ? ROLE_LABEL[store.userRole] : "" }}
             </n-tag>
           </div>
           <div class="flex flex-col gap-2">
-            <span class="text-sm text-gray-500">語言</span>
+            <span class="text-sm text-gray-500">{{ t("nav.language") }}</span>
             <LanguageSwitcher />
           </div>
-          <n-button block @click="logout">登出</n-button>
+          <n-button block @click="logout">{{ t("nav.logout") }}</n-button>
         </div>
       </div>
     </n-layout-sider>

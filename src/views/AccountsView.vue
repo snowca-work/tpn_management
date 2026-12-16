@@ -22,6 +22,7 @@ import {
 
 const store = useAppStore();
 const message = useMessage();
+const { t } = useI18n();
 
 const loading = ref(false);
 const accounts = ref<Account[]>([]);
@@ -61,11 +62,11 @@ function openCreate() {
 }
 async function submitCreate() {
   if (!createForm.username) {
-    message.warning("請填寫身分名稱");
+    message.warning(t("accounts.nameRequired"));
     return;
   }
   await createAccount({ ...createForm });
-  message.success("已建立");
+  message.success(t("common.created"));
   showCreate.value = false;
   load();
 }
@@ -129,15 +130,15 @@ async function submitEdit() {
         ? editForm.assignedDoctorIds.filter((id): id is string => !!id)
         : undefined,
   });
-  message.success("已更新");
+  message.success(t("common.updated"));
   showEdit.value = false;
   load();
 }
 
 const columns = computed<DataTableColumns<Account>>(() => [
-  { title: "帳號", key: "username" },
+  { title: t("accounts.username"), key: "username" },
   {
-    title: "身分",
+    title: t("accounts.role"),
     key: "role",
     render: (row) =>
       h(
@@ -147,13 +148,13 @@ const columns = computed<DataTableColumns<Account>>(() => [
       ),
   },
   {
-    title: "狀態",
+    title: t("common.status"),
     key: "isActive",
     render: (row) =>
       h(StatusTag, { value: row.isActive, map: ACTIVE_STATUS, size: "small" }),
   },
   {
-    title: "操作",
+    title: t("common.actions"),
     key: "actions",
     render: (row) => {
       const btns = [];
@@ -167,7 +168,7 @@ const columns = computed<DataTableColumns<Account>>(() => [
           h(
             NButton,
             { size: "small", onClick: () => openEdit(row) },
-            () => "編輯",
+            () => t("common.edit"),
           ),
         );
       }
@@ -180,9 +181,9 @@ const columns = computed<DataTableColumns<Account>>(() => [
 <template>
   <div>
     <div class="mb-4 flex items-center justify-between">
-      <h2 class="text-lg font-semibold">身分管理</h2>
+      <h2 class="text-lg font-semibold">{{ t("accounts.title") }}</h2>
       <n-button v-if="roleOptions.length" type="primary" @click="openCreate">
-        新增身分
+        {{ t("accounts.add") }}
       </n-button>
     </div>
 
@@ -195,29 +196,36 @@ const columns = computed<DataTableColumns<Account>>(() => [
 
     <FormModal
       v-model:show="showCreate"
-      title="新增身分"
-      submit-text="建立"
+      :title="t('accounts.createTitle')"
+      :submit-text="t('common.create')"
       @submit="submitCreate"
     >
-      <n-form-item label="名稱">
+      <n-form-item :label="t('accounts.name')">
         <n-input v-model:value="createForm.username" />
       </n-form-item>
-      <n-form-item label="身分">
+      <n-form-item :label="t('accounts.role')">
         <n-select v-model:value="createForm.role" :options="roleOptions" />
       </n-form-item>
     </FormModal>
 
-    <FormModal v-model:show="showEdit" title="編輯帳號" @submit="submitEdit">
-      <n-form-item label="帳號">
+    <FormModal
+      v-model:show="showEdit"
+      :title="t('accounts.editTitle')"
+      @submit="submitEdit"
+    >
+      <n-form-item :label="t('accounts.username')">
         <n-input v-model:value="editForm.username" />
       </n-form-item>
-      <n-form-item label="身分">
+      <n-form-item :label="t('accounts.role')">
         <n-select v-model:value="editForm.role" :options="editRoleOptions" />
       </n-form-item>
-      <n-form-item label="啟用">
+      <n-form-item :label="t('accounts.active')">
         <n-switch v-model:value="editForm.isActive" />
       </n-form-item>
-      <n-form-item v-if="editForm.role === 'admin'" label="指派人員">
+      <n-form-item
+        v-if="editForm.role === 'admin'"
+        :label="t('accounts.assigned')"
+      >
         <div class="flex w-full flex-col gap-2">
           <div
             v-for="(_, i) in editForm.assignedDoctorIds"
@@ -227,7 +235,7 @@ const columns = computed<DataTableColumns<Account>>(() => [
             <n-select
               v-model:value="editForm.assignedDoctorIds[i]"
               :options="doctorOptions(i)"
-              placeholder="選擇已審核的醫師"
+              :placeholder="t('accounts.pickDoctor')"
               filterable
               class="flex-1"
             />

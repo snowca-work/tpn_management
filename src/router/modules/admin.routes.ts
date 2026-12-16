@@ -17,7 +17,7 @@ const routes: RouteRecordRaw[] = [
       {
         path: "doctors",
         name: "doctors",
-        component: () => import("@/views/DoctorsView.vue"),
+        component: () => import("@/views/DoctorListView.vue"),
         meta: { roles: ALL_ROLES },
       },
       {

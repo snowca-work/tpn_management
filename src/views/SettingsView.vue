@@ -3,6 +3,7 @@ import { getSettings, updateSetting } from "@/api/admin.api";
 import type { FormConfig, SiteInfo } from "@/types";
 
 const message = useMessage();
+const { t } = useI18n();
 const siteInfo = reactive<SiteInfo>({
   title: "",
   slogan: "",
@@ -22,49 +23,53 @@ async function load() {
 
 async function saveSite() {
   await updateSetting("site_info", { ...siteInfo });
-  message.success("已儲存");
+  message.success(t("common.saved"));
 }
 
 async function saveForm() {
   await updateSetting("form_config", { ...formConfig });
-  message.success("已儲存");
+  message.success(t("common.saved"));
 }
 
 onMounted(load);
 </script>
 
 <template>
-  <n-card title="全站與表單設定">
+  <n-card :title="t('settings.title')">
     <n-tabs type="line">
-      <n-tab-pane name="site" tab="網站資訊">
+      <n-tab-pane name="site" :tab="t('settings.tabSite')">
         <n-form label-placement="top" class="max-w-xl">
-          <n-form-item label="Title">
+          <n-form-item :label="t('settings.siteTitle')">
             <n-input v-model:value="siteInfo.title" />
           </n-form-item>
-          <n-form-item label="Slogan">
+          <n-form-item :label="t('settings.slogan')">
             <n-input v-model:value="siteInfo.slogan" />
           </n-form-item>
-          <n-form-item label="管理員通知信箱">
+          <n-form-item :label="t('settings.contactEmail')">
             <n-input v-model:value="siteInfo.contactEmail" />
           </n-form-item>
-          <n-button type="primary" @click="saveSite">儲存</n-button>
+          <n-button type="primary" @click="saveSite">{{
+            t("common.save")
+          }}</n-button>
         </n-form>
       </n-tab-pane>
-      <n-tab-pane name="form" tab="申請表單">
+      <n-tab-pane name="form" :tab="t('settings.tabForm')">
         <n-form label-placement="top" class="max-w-xl">
-          <n-form-item label="開放申請">
+          <n-form-item :label="t('settings.isOpen')">
             <n-switch v-model:value="formConfig.isOpen" />
           </n-form-item>
-          <n-form-item label="歡迎標題">
+          <n-form-item :label="t('settings.welcomeTitle')">
             <n-input v-model:value="formConfig.welcomeTitle" />
           </n-form-item>
-          <n-form-item label="說明文字">
+          <n-form-item :label="t('settings.welcomeDescription')">
             <n-input
               v-model:value="formConfig.welcomeDescription"
               type="textarea"
             />
           </n-form-item>
-          <n-button type="primary" @click="saveForm">儲存</n-button>
+          <n-button type="primary" @click="saveForm">{{
+            t("common.save")
+          }}</n-button>
         </n-form>
       </n-tab-pane>
     </n-tabs>

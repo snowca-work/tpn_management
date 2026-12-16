@@ -18,6 +18,9 @@ const emit = defineEmits<{
   save: [data: Partial<SurveyConfig>];
 }>();
 
+const message = useMessage();
+const { t } = useI18n();
+
 const form = ref<Partial<SurveyConfig>>({
   name: "",
   description: "",
@@ -49,7 +52,7 @@ function handleClose() {
 
 function handleSave() {
   if (!form.value.name?.trim()) {
-    useMessage().warning("請輸入問卷名稱");
+    message.warning(t("survey.nameRequired"));
     return;
   }
   emit("save", form.value);
@@ -60,30 +63,33 @@ function handleSave() {
   <n-modal
     :show="show"
     preset="card"
-    :title="survey ? '編輯問卷' : '新增問卷'"
+    :title="survey ? t('survey.modalEdit') : t('survey.modalCreate')"
     style="width: 32rem"
     @update:show="handleClose"
   >
     <n-form label-placement="top">
-      <n-form-item label="問卷名稱">
-        <n-input v-model:value="form.name" placeholder="e.g. 醫師申請表單" />
+      <n-form-item :label="t('survey.name')">
+        <n-input
+          v-model:value="form.name"
+          :placeholder="t('survey.namePlaceholder')"
+        />
       </n-form-item>
-      <n-form-item label="描述">
+      <n-form-item :label="t('survey.description')">
         <n-input
           v-model:value="form.description"
           type="textarea"
-          placeholder="選填：此問卷的用途或說明"
+          :placeholder="t('survey.descriptionPlaceholder')"
         />
       </n-form-item>
-      <n-form-item label="啟用">
+      <n-form-item :label="t('survey.active')">
         <n-switch v-model:value="form.isActive" />
       </n-form-item>
     </n-form>
     <template #footer>
       <n-space justify="end">
-        <n-button @click="handleClose">取消</n-button>
+        <n-button @click="handleClose">{{ t("common.cancel") }}</n-button>
         <n-button type="primary" :loading="loading" @click="handleSave">
-          {{ survey ? "更新" : "建立" }}
+          {{ survey ? t("common.update") : t("common.create") }}
         </n-button>
       </n-space>
     </template>

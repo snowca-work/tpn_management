@@ -14,6 +14,7 @@ defineProps<{
 
 const model = defineModel<ProfileFields>({ required: true });
 const message = useMessage();
+const { t } = useI18n();
 
 const customData = computed({
   get: () => model.value.customData ?? {},
@@ -31,7 +32,7 @@ function onChange(options: { file: UploadFileInfo }) {
   const file = options.file.file;
   if (!file) return;
   if (file.size > 2 * 1024 * 1024) {
-    message.error("檔案需小於 2MB");
+    message.error(t("profileForm.tooLarge"));
     return;
   }
   cropSrc.value = URL.createObjectURL(file);
@@ -49,9 +50,9 @@ async function confirmCrop() {
     const { url } = await uploadAvatar(blob);
     model.value.avatarUrl = url;
     showCropper.value = false;
-    message.success("上傳成功");
+    message.success(t("profileForm.uploadOk"));
   } catch {
-    message.error("上傳失敗");
+    message.error(t("profileForm.uploadFail"));
   }
 }
 </script>
@@ -59,32 +60,34 @@ async function confirmCrop() {
 <template>
   <n-form label-placement="top">
     <n-grid :cols="2" :x-gap="16">
-      <n-form-item-gi label="英文姓名" :required="!readonly">
+      <n-form-item-gi :label="t('profileForm.nameEn')" :required="!readonly">
         <n-input v-model:value="model.memberNameEn" :disabled="readonly" />
       </n-form-item-gi>
-      <n-form-item-gi label="中文姓名">
+      <n-form-item-gi :label="t('profileForm.nameCh')">
         <n-input v-model:value="model.memberNameCh" :disabled="readonly" />
       </n-form-item-gi>
-      <n-form-item-gi label="Email" :required="!readonly">
+      <n-form-item-gi :label="t('profileForm.email')" :required="!readonly">
         <n-input v-model:value="model.mail" :disabled="readonly" />
       </n-form-item-gi>
 
       <!-- 各頁面專屬欄位（例如狀態、送出時間），插在 Email 之後 -->
       <slot name="basic-extra" />
 
-      <n-form-item-gi label="是否為會員">
+      <n-form-item-gi :label="t('profileForm.isMember')">
         <n-switch
           v-model:value="model.isMember"
           :disabled="readonly || disabledIsMember"
         />
       </n-form-item-gi>
-      <n-form-item-gi label="華裔背景 (descent)">
+      <n-form-item-gi :label="t('profileForm.descent')">
         <n-switch v-model:value="model.descent" :disabled="readonly" />
       </n-form-item-gi>
-      <n-form-item-gi label="大頭照" :span="2">
+      <n-form-item-gi :label="t('profileForm.avatar')" :span="2">
         <div class="flex items-center gap-4">
           <n-avatar v-if="model.avatarUrl" :size="80" :src="model.avatarUrl" />
-          <span v-else-if="readonly" class="text-gray-400">未提供</span>
+          <span v-else-if="readonly" class="text-gray-400">{{
+            t("profileForm.notProvided")
+          }}</span>
           <n-upload
             v-if="!readonly"
             accept="image/jpeg,image/png,image/webp"
@@ -92,7 +95,7 @@ async function confirmCrop() {
             :default-upload="false"
             @change="onChange"
           >
-            <n-button>選擇圖片並裁切</n-button>
+            <n-button>{{ t("profileForm.pickImage") }}</n-button>
           </n-upload>
         </div>
       </n-form-item-gi>
@@ -112,7 +115,7 @@ async function confirmCrop() {
       v-if="!readonly"
       v-model:show="showCropper"
       preset="card"
-      title="裁切大頭照"
+      :title="t('profileForm.cropTitle')"
       class="w-120"
     >
       <Cropper
@@ -123,8 +126,12 @@ async function confirmCrop() {
       />
       <template #footer>
         <div class="flex justify-end gap-2">
-          <n-button @click="showCropper = false">取消</n-button>
-          <n-button type="primary" @click="confirmCrop">確認上傳</n-button>
+          <n-button @click="showCropper = false">{{
+            t("common.cancel")
+          }}</n-button>
+          <n-button type="primary" @click="confirmCrop">{{
+            t("profileForm.confirmUpload")
+          }}</n-button>
         </div>
       </template>
     </n-modal>

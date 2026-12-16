@@ -15,6 +15,7 @@ import type { CustomFieldDefinition, Submission } from "@/types";
 const route = useRoute();
 const router = useRouter();
 const message = useMessage();
+const { t } = useI18n();
 const { confirmInfo } = useConfirm();
 
 const id = computed(() => route.params.id as string);
@@ -34,11 +35,13 @@ function back() {
 function approve() {
   if (!model.value) return;
   confirmInfo({
-    title: "核准申請",
-    content: `核准 ${model.value.memberNameEn} 並寫入醫師名錄？`,
-    positiveText: "核准",
-    successMessage: "已核准",
-    errorMessage: "核准失敗",
+    title: t("submissionDetail.approveTitle"),
+    content: t("submissionDetail.approveContent", {
+      name: model.value.memberNameEn,
+    }),
+    positiveText: t("submissionDetail.approve"),
+    successMessage: t("submissionDetail.approved"),
+    errorMessage: t("submissionDetail.approveFailed"),
     onConfirm: async () => {
       await approveSubmission(id.value);
       back();
@@ -48,11 +51,11 @@ function approve() {
 
 async function confirmReject() {
   if (!reason.value.trim()) {
-    message.warning("請填寫退回原因");
+    message.warning(t("submissionDetail.reasonRequired"));
     return;
   }
   await rejectSubmission(id.value, reason.value);
-  message.success("已退回");
+  message.success(t("submissionDetail.rejected"));
   showReject.value = false;
   back();
 }
@@ -63,7 +66,7 @@ onMounted(async () => {
     fields.value = await getCustomFields();
     const s = await getSubmission(id.value);
     if (!s) {
-      message.error("找不到此申請");
+      message.error(t("submissionDetail.notFound"));
       back();
       return;
     }
@@ -75,7 +78,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <n-card title="申請詳情">
+  <n-card :title="t('submissionDetail.title')">
     <template v-if="model" #header-extra>
       <StatusTag :value="model.reviewStatus" :map="REVIEW_STATUS" />
     </template>
@@ -88,7 +91,7 @@ onMounted(async () => {
         readonly
       >
         <template #basic-extra>
-          <n-form-item-gi label="送出時間">
+          <n-form-item-gi :label="t('submissions.submittedAt')">
             <n-input
               :value="dayjs(model.submittedAt).format('YYYY-MM-DD HH:mm')"
               readonly
@@ -98,7 +101,7 @@ onMounted(async () => {
         <template #avatar-extra>
           <n-form-item-gi
             v-if="model.reviewStatus === 'rejected'"
-            label="退回原因"
+            :label="t('submissionDetail.rejectReason')"
             :span="2"
           >
             <n-input
@@ -113,21 +116,21 @@ onMounted(async () => {
 
     <template #action>
       <div class="flex justify-end gap-2">
-        <n-button @click="back">返回列表</n-button>
+        <n-button @click="back">{{ t("submissionDetail.backToList") }}</n-button>
         <n-button v-if="isPending" type="error" @click="showReject = true">
-          退回
+          {{ t("submissionDetail.reject") }}
         </n-button>
         <n-button v-if="isPending" type="primary" @click="approve">
-          核准
+          {{ t("submissionDetail.approve") }}
         </n-button>
       </div>
     </template>
 
     <FormModal
       v-model:show="showReject"
-      title="退回原因"
+      :title="t('submissionDetail.rejectReason')"
       width="24rem"
-      submit-text="確認退回"
+      :submit-text="t('submissionDetail.confirmReject')"
       submit-type="error"
       :use-form="false"
       @submit="confirmReject"
@@ -135,7 +138,7 @@ onMounted(async () => {
       <n-input
         v-model:value="reason"
         type="textarea"
-        placeholder="請填寫退回原因"
+        :placeholder="t('submissionDetail.reasonPlaceholder')"
       />
     </FormModal>
   </n-card>

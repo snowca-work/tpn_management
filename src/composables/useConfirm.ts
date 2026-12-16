@@ -17,19 +17,20 @@ type Level = "info" | "warning" | "error";
 export function useConfirm() {
   const dialog = useDialog();
   const message = useMessage();
+  const { t } = useI18n();
 
   function open(level: Level, opts: ConfirmOptions) {
     dialog[level]({
       title: opts.title,
       content: opts.content,
-      positiveText: opts.positiveText ?? "確認",
-      negativeText: opts.negativeText ?? "取消",
+      positiveText: opts.positiveText ?? t("common.confirm"),
+      negativeText: opts.negativeText ?? t("common.cancel"),
       onPositiveClick: async () => {
         try {
           await opts.onConfirm();
           if (opts.successMessage) message.success(opts.successMessage);
         } catch (err) {
-          message.error(opts.errorMessage ?? "操作失敗");
+          message.error(opts.errorMessage ?? t("common.operationFailed"));
           console.error(err);
         }
       },
@@ -42,8 +43,8 @@ export function useConfirm() {
     /** 刪除類操作 */
     confirmDelete: (opts: ConfirmOptions) =>
       open("warning", {
-        positiveText: "刪除",
-        errorMessage: "刪除失敗",
+        positiveText: t("common.delete"),
+        errorMessage: t("common.deleteFailed"),
         ...opts,
       }),
   };
