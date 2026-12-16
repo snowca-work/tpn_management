@@ -13,6 +13,7 @@ declare module 'vue' {
   export interface GlobalComponents {
     DoctorProfileForm: typeof import('./components/DoctorProfileForm.vue')['default']
     DynamicFieldsForm: typeof import('./components/DynamicFieldsForm.vue')['default']
+    FormModal: typeof import('./components/FormModal.vue')['default']
     NAvatar: typeof import('naive-ui')['NAvatar']
     NButton: typeof import('naive-ui')['NButton']
     NCard: typeof import('naive-ui')['NCard']
@@ -46,6 +47,7 @@ declare module 'vue' {
     NUpload: typeof import('naive-ui')['NUpload']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
+    StatusTag: typeof import('./components/StatusTag.vue')['default']
     SurveyConfigModal: typeof import('./components/SurveyConfigModal.vue')['default']
   }
 }

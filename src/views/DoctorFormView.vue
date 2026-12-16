@@ -8,6 +8,7 @@ import {
 import DoctorProfileForm from "@/components/DoctorProfileForm.vue";
 import type { CustomFieldDefinition, Doctor } from "@/types";
 import { useAppStore } from "@/stores/useAppStore";
+import { DOCTOR_STATUS, toOptions } from "@/utils/status";
 
 const store = useAppStore();
 const route = useRoute();
@@ -35,11 +36,7 @@ const model = ref<Partial<Doctor>>({
   customData: {},
 });
 
-const statusOptions = [
-  { label: "已上架", value: "published" },
-  { label: "草稿", value: "draft" },
-  { label: "隱藏", value: "hidden" },
-];
+const statusOptions = toOptions(DOCTOR_STATUS);
 
 async function save() {
   if (!model.value.memberNameEn || !model.value.mail) {

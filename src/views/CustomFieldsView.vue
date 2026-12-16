@@ -6,6 +6,7 @@ import {
   reorderCustomFields,
   updateCustomField,
 } from "@/api/admin.api";
+import FormModal from "@/components/FormModal.vue";
 import type { CustomFieldDefinition } from "@/types";
 
 const message = useMessage();
@@ -143,61 +144,53 @@ onMounted(load);
       </template>
     </draggable>
 
-    <n-modal
+    <FormModal
       v-model:show="showModal"
-      preset="card"
       :title="editing ? '編輯欄位' : '新增欄位'"
-      class="w-140"
+      width="35rem"
+      label-width="110"
+      :loading="saving"
+      @submit="save"
     >
-      <n-form label-placement="left" label-width="110">
-        <n-form-item label="欄位 Key">
-          <n-input v-model:value="form.fieldKey" :disabled="!!editing" />
-        </n-form-item>
-        <n-form-item label="顯示名稱">
-          <n-input v-model:value="form.label" />
-        </n-form-item>
-        <n-form-item label="分區">
-          <n-select v-model:value="form.section" :options="sectionOptions" />
-        </n-form-item>
-        <n-form-item label="欄位型別">
-          <n-select v-model:value="form.fieldType" :options="typeOptions" />
-        </n-form-item>
-        <n-form-item v-if="hasOptions" label="選項">
-          <n-dynamic-tags
-            v-model:value="formOptions"
-            placeholder="添加選項或使用 optionsSource"
-          />
-          <div class="mt-2 text-xs text-gray-500">
-            使用 optionsSource 時可留空；支援值：usa_states、taiwan_counties
-          </div>
-        </n-form-item>
-        <n-form-item label="Placeholder">
-          <n-input v-model:value="form.placeholder" />
-        </n-form-item>
-        <n-form-item label="必填">
-          <n-switch v-model:value="form.isRequired" />
-        </n-form-item>
-        <n-form-item label="顯示於表單">
-          <n-switch v-model:value="form.showInForm" />
-        </n-form-item>
-        <n-form-item label="前台顯示">
-          <n-switch v-model:value="form.isPublic" />
-        </n-form-item>
-        <n-form-item label="作為篩選器">
-          <n-switch v-model:value="form.isFilterable" />
-        </n-form-item>
-        <n-form-item v-if="form.isFilterable" label="篩選器分類">
-          <n-input v-model:value="form.filterGroup" />
-        </n-form-item>
-      </n-form>
-      <template #footer>
-        <n-space justify="end">
-          <n-button @click="showModal = false">取消</n-button>
-          <n-button type="primary" :loading="saving" @click="save"
-            >儲存</n-button
-          >
-        </n-space>
-      </template>
-    </n-modal>
+      <n-form-item label="欄位 Key">
+        <n-input v-model:value="form.fieldKey" :disabled="!!editing" />
+      </n-form-item>
+      <n-form-item label="顯示名稱">
+        <n-input v-model:value="form.label" />
+      </n-form-item>
+      <n-form-item label="分區">
+        <n-select v-model:value="form.section" :options="sectionOptions" />
+      </n-form-item>
+      <n-form-item label="欄位型別">
+        <n-select v-model:value="form.fieldType" :options="typeOptions" />
+      </n-form-item>
+      <n-form-item v-if="hasOptions" label="選項">
+        <n-dynamic-tags
+          v-model:value="formOptions"
+          placeholder="添加選項或使用 optionsSource"
+        />
+        <div class="mt-2 text-xs text-gray-500">
+          使用 optionsSource 時可留空；支援值：usa_states、taiwan_counties
+        </div>
+      </n-form-item>
+      <n-form-item label="Placeholder">
+        <n-input v-model:value="form.placeholder" />
+      </n-form-item>
+      <n-form-item label="必填">
+        <n-switch v-model:value="form.isRequired" />
+      </n-form-item>
+      <n-form-item label="顯示於表單">
+        <n-switch v-model:value="form.showInForm" />
+      </n-form-item>
+      <n-form-item label="前台顯示">
+        <n-switch v-model:value="form.isPublic" />
+      </n-form-item>
+      <n-form-item label="作為篩選器">
+        <n-switch v-model:value="form.isFilterable" />
+      </n-form-item>
+      <n-form-item v-if="form.isFilterable" label="篩選器分類">
+        <n-input v-model:value="form.filterGroup" />
+      </n-form-item>
+    </FormModal>
   </n-card>
 </template>

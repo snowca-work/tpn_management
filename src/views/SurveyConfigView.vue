@@ -8,10 +8,11 @@ import {
   deleteSurveyConfig,
   getCustomFields,
 } from "@/api/admin.api";
+import { useConfirm } from "@/composables/useConfirm";
 import type { SurveyConfig, CustomFieldDefinition } from "@/types";
 
 const message = useMessage();
-const dialog = useDialog();
+const { confirmDelete } = useConfirm();
 
 const surveyList = ref<SurveyConfig[]>([]);
 const customFields = ref<CustomFieldDefinition[]>([]);
@@ -75,20 +76,15 @@ async function saveSurvey(surveyData: Partial<SurveyConfig>) {
 }
 
 async function deleteSurvey(id: string) {
-  dialog.error({
+  confirmDelete({
     title: "刪除問卷",
     content: "確定要刪除此問卷？此操作無法撤銷。",
     positiveText: "確定",
-    negativeText: "取消",
-    onPositiveClick: async () => {
-      try {
-        await deleteSurveyConfig(id);
-        message.success("問卷已刪除");
-        if (selectedSurveyId.value === id) selectedSurveyId.value = null;
-        load();
-      } catch (err) {
-        message.error("刪除失敗");
-      }
+    successMessage: "問卷已刪除",
+    onConfirm: async () => {
+      await deleteSurveyConfig(id);
+      if (selectedSurveyId.value === id) selectedSurveyId.value = null;
+      load();
     },
   });
 }

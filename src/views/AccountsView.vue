@@ -9,6 +9,9 @@ import {
   getDoctors,
 } from "@/api/admin.api";
 import { useAppStore } from "@/stores/useAppStore";
+import FormModal from "@/components/FormModal.vue";
+import StatusTag from "@/components/StatusTag.vue";
+import { ACTIVE_STATUS } from "@/utils/status";
 import type { Account, Doctor, Role } from "@/types";
 import {
   ROLE_LABEL,
@@ -147,11 +150,7 @@ const columns = computed<DataTableColumns<Account>>(() => [
     title: "狀態",
     key: "isActive",
     render: (row) =>
-      h(
-        NTag,
-        { type: row.isActive ? "success" : "default", size: "small" },
-        () => (row.isActive ? "啟用" : "停用"),
-      ),
+      h(StatusTag, { value: row.isActive, map: ACTIVE_STATUS, size: "small" }),
   },
   {
     title: "操作",
@@ -194,70 +193,53 @@ const columns = computed<DataTableColumns<Account>>(() => [
       :row-key="(r: Account) => r.id"
     />
 
-    <n-modal
+    <FormModal
       v-model:show="showCreate"
-      preset="card"
       title="新增身分"
-      class="max-w-md"
+      submit-text="建立"
+      @submit="submitCreate"
     >
-      <n-form label-placement="left" label-width="80">
-        <n-form-item label="名稱">
-          <n-input v-model:value="createForm.username" />
-        </n-form-item>
-        <n-form-item label="身分">
-          <n-select v-model:value="createForm.role" :options="roleOptions" />
-        </n-form-item>
-      </n-form>
-      <div class="flex justify-end gap-2">
-        <n-button @click="showCreate = false">取消</n-button>
-        <n-button type="primary" @click="submitCreate">建立</n-button>
-      </div>
-    </n-modal>
+      <n-form-item label="名稱">
+        <n-input v-model:value="createForm.username" />
+      </n-form-item>
+      <n-form-item label="身分">
+        <n-select v-model:value="createForm.role" :options="roleOptions" />
+      </n-form-item>
+    </FormModal>
 
-    <n-modal
-      v-model:show="showEdit"
-      preset="card"
-      title="編輯帳號"
-      class="max-w-md"
-    >
-      <n-form label-placement="left" label-width="80">
-        <n-form-item label="帳號">
-          <n-input v-model:value="editForm.username" />
-        </n-form-item>
-        <n-form-item label="身分">
-          <n-select v-model:value="editForm.role" :options="editRoleOptions" />
-        </n-form-item>
-        <n-form-item label="啟用">
-          <n-switch v-model:value="editForm.isActive" />
-        </n-form-item>
-        <n-form-item v-if="editForm.role === 'admin'" label="指派人員">
-          <div class="flex w-full flex-col gap-2">
-            <div
-              v-for="(_, i) in editForm.assignedDoctorIds"
-              :key="i"
-              class="flex items-center gap-2"
-            >
-              <n-select
-                v-model:value="editForm.assignedDoctorIds[i]"
-                :options="doctorOptions(i)"
-                placeholder="選擇已審核的醫師"
-                filterable
-                class="flex-1"
-              />
-              <n-button quaternary type="error" @click="removeAssigned(i)">
-                🗑
-              </n-button>
-            </div>
-            <div>
-              <n-button size="small" @click="addAssigned">＋</n-button>
-            </div>
+    <FormModal v-model:show="showEdit" title="編輯帳號" @submit="submitEdit">
+      <n-form-item label="帳號">
+        <n-input v-model:value="editForm.username" />
+      </n-form-item>
+      <n-form-item label="身分">
+        <n-select v-model:value="editForm.role" :options="editRoleOptions" />
+      </n-form-item>
+      <n-form-item label="啟用">
+        <n-switch v-model:value="editForm.isActive" />
+      </n-form-item>
+      <n-form-item v-if="editForm.role === 'admin'" label="指派人員">
+        <div class="flex w-full flex-col gap-2">
+          <div
+            v-for="(_, i) in editForm.assignedDoctorIds"
+            :key="i"
+            class="flex items-center gap-2"
+          >
+            <n-select
+              v-model:value="editForm.assignedDoctorIds[i]"
+              :options="doctorOptions(i)"
+              placeholder="選擇已審核的醫師"
+              filterable
+              class="flex-1"
+            />
+            <n-button quaternary type="error" @click="removeAssigned(i)">
+              🗑
+            </n-button>
           </div>
-        </n-form-item>
-      </n-form>
-      <div class="flex justify-end gap-2">
-        <n-button @click="showEdit = false">取消</n-button>
-        <n-button type="primary" @click="submitEdit">儲存</n-button>
-      </div>
-    </n-modal>
+          <div>
+            <n-button size="small" @click="addAssigned">＋</n-button>
+          </div>
+        </div>
+      </n-form-item>
+    </FormModal>
   </div>
 </template>

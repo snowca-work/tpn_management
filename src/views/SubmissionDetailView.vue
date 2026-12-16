@@ -7,12 +7,15 @@ import {
   rejectSubmission,
 } from "@/api/admin.api";
 import DoctorProfileForm from "@/components/DoctorProfileForm.vue";
+import StatusTag from "@/components/StatusTag.vue";
+import { useConfirm } from "@/composables/useConfirm";
+import { REVIEW_STATUS } from "@/utils/status";
 import type { CustomFieldDefinition, Submission } from "@/types";
 
 const route = useRoute();
 const router = useRouter();
 const message = useMessage();
-const dialog = useDialog();
+const { confirmInfo } = useConfirm();
 
 const id = computed(() => route.params.id as string);
 const loading = ref(false);
@@ -23,11 +26,6 @@ const showReject = ref(false);
 const reason = ref("");
 
 const isPending = computed(() => model.value?.reviewStatus === "pending");
-const statusMap = {
-  pending: { label: "待審", type: "warning" },
-  approved: { label: "已核准", type: "success" },
-  rejected: { label: "已退回", type: "error" },
-} as const;
 
 function back() {
   router.push("/submissions");
@@ -35,14 +33,14 @@ function back() {
 
 function approve() {
   if (!model.value) return;
-  dialog.info({
+  confirmInfo({
     title: "核准申請",
     content: `核准 ${model.value.memberNameEn} 並寫入醫師名錄？`,
     positiveText: "核准",
-    negativeText: "取消",
-    onPositiveClick: async () => {
+    successMessage: "已核准",
+    errorMessage: "核准失敗",
+    onConfirm: async () => {
       await approveSubmission(id.value);
-      message.success("已核准");
       back();
     },
   });
@@ -79,9 +77,7 @@ onMounted(async () => {
 <template>
   <n-card title="申請詳情">
     <template v-if="model" #header-extra>
-      <n-tag :type="statusMap[model.reviewStatus].type">
-        {{ statusMap[model.reviewStatus].label }}
-      </n-tag>
+      <StatusTag :value="model.reviewStatus" :map="REVIEW_STATUS" />
     </template>
 
     <n-spin :show="loading">
@@ -127,23 +123,20 @@ onMounted(async () => {
       </div>
     </template>
 
-    <n-modal
+    <FormModal
       v-model:show="showReject"
-      preset="card"
       title="退回原因"
-      class="w-96"
+      width="24rem"
+      submit-text="確認退回"
+      submit-type="error"
+      :use-form="false"
+      @submit="confirmReject"
     >
       <n-input
         v-model:value="reason"
         type="textarea"
         placeholder="請填寫退回原因"
       />
-      <template #footer>
-        <div class="flex justify-end gap-2">
-          <n-button @click="showReject = false">取消</n-button>
-          <n-button type="error" @click="confirmReject">確認退回</n-button>
-        </div>
-      </template>
-    </n-modal>
+    </FormModal>
   </n-card>
 </template>

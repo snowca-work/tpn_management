@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { NButton, NSwitch, NTag, useDialog, useMessage } from "naive-ui";
+import { NButton, NSwitch, useDialog, useMessage } from "naive-ui";
 import type { DataTableColumns } from "naive-ui";
 import dayjs from "dayjs";
 import {
@@ -12,6 +12,9 @@ import {
 import { downloadCsv, downloadDoctorTemplate, parseCsv } from "@/utils/csv";
 import type { Doctor, CustomFieldDefinition } from "@/types";
 import { useAppStore } from "@/stores/useAppStore";
+import { useConfirm } from "@/composables/useConfirm";
+import StatusTag from "@/components/StatusTag.vue";
+import { DOCTOR_STATUS, toOptions } from "@/utils/status";
 
 const store = useAppStore();
 const router = useRouter();
@@ -25,11 +28,8 @@ const keyword = ref("");
 const status = ref<string | null>(null);
 const customFields = ref<CustomFieldDefinition[]>([]);
 
-const statusOptions = [
-  { label: "已上架", value: "published" },
-  { label: "草稿", value: "draft" },
-  { label: "隱藏", value: "hidden" },
-];
+const { confirmDelete } = useConfirm();
+const statusOptions = toOptions(DOCTOR_STATUS);
 
 async function loadCustomFields() {
   customFields.value = (await getCustomFields())
@@ -205,14 +205,12 @@ async function toggle(row: Doctor, published: boolean) {
 }
 
 function remove(row: Doctor) {
-  dialog.warning({
+  confirmDelete({
     title: "刪除醫師",
     content: `確定刪除 ${row.memberNameEn}？`,
-    positiveText: "刪除",
-    negativeText: "取消",
-    onPositiveClick: async () => {
+    successMessage: "已刪除",
+    onConfirm: async () => {
       await deleteDoctor(row.id);
-      message.success("已刪除");
       load();
     },
   });
@@ -232,13 +230,7 @@ const columns = computed<DataTableColumns<Doctor>>(() => [
   {
     title: "狀態",
     key: "status",
-    render: (r) =>
-      h(
-        NTag,
-        { type: r.status === "published" ? "success" : "default" },
-        () =>
-          statusOptions.find((s) => s.value === r.status)?.label ?? r.status,
-      ),
+    render: (r) => h(StatusTag, { value: r.status, map: DOCTOR_STATUS }),
   },
   ...(store.isAdminUp
     ? [

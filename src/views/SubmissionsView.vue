@@ -1,8 +1,10 @@
 <script setup lang="ts">
-import { NButton, NTag } from "naive-ui";
+import { NButton } from "naive-ui";
 import type { DataTableColumns } from "naive-ui";
 import dayjs from "dayjs";
 import { getSubmissions } from "@/api/admin.api";
+import StatusTag from "@/components/StatusTag.vue";
+import { REVIEW_STATUS } from "@/utils/status";
 import type { ReviewStatus, Submission } from "@/types";
 
 const router = useRouter();
@@ -39,19 +41,7 @@ const columns: DataTableColumns<Submission> = [
   {
     title: "狀態",
     key: "reviewStatus",
-    render: (r) =>
-      h(
-        NTag,
-        {
-          type:
-            r.reviewStatus === "approved"
-              ? "success"
-              : r.reviewStatus === "rejected"
-                ? "error"
-                : "warning",
-        },
-        () => r.reviewStatus,
-      ),
+    render: (r) => h(StatusTag, { value: r.reviewStatus, map: REVIEW_STATUS }),
   },
   {
     title: "操作",
