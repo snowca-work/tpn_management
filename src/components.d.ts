@@ -11,9 +11,11 @@ export {}
 /* prettier-ignore */
 declare module 'vue' {
   export interface GlobalComponents {
+    CsvImportExportToolbar: typeof import('./components/CsvImportExportToolbar.vue')['default']
     DoctorProfileForm: typeof import('./components/DoctorProfileForm.vue')['default']
     DynamicFieldsForm: typeof import('./components/DynamicFieldsForm.vue')['default']
     FormModal: typeof import('./components/FormModal.vue')['default']
+    LanguageSwitcher: typeof import('./components/LanguageSwitcher.vue')['default']
     NAvatar: typeof import('naive-ui')['NAvatar']
     NButton: typeof import('naive-ui')['NButton']
     NCard: typeof import('naive-ui')['NCard']

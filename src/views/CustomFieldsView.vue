@@ -7,6 +7,11 @@ import {
   updateCustomField,
 } from "@/api/admin.api";
 import FormModal from "@/components/FormModal.vue";
+import {
+  OPTION_FIELD_TYPES,
+  fieldSectionOptions,
+  fieldTypeOptions,
+} from "@/constants/options";
 import type { CustomFieldDefinition } from "@/types";
 
 const message = useMessage();
@@ -15,19 +20,8 @@ const showModal = ref(false);
 const editing = ref<string | null>(null);
 const saving = ref(false);
 
-const typeOptions = [
-  "text",
-  "textarea",
-  "url",
-  "boolean",
-  "select",
-  "multiselect",
-  "radio",
-].map((v) => ({ label: v, value: v }));
-const sectionOptions = ["basic", "practice", "region"].map((v) => ({
-  label: v,
-  value: v,
-}));
+const typeOptions = fieldTypeOptions;
+const sectionOptions = fieldSectionOptions;
 
 function blank(): Partial<CustomFieldDefinition> {
   return {
@@ -48,7 +42,7 @@ function blank(): Partial<CustomFieldDefinition> {
 }
 const form = ref<Partial<CustomFieldDefinition>>(blank());
 const hasOptions = computed(() =>
-  ["select", "multiselect", "radio"].includes(form.value.fieldType ?? ""),
+  OPTION_FIELD_TYPES.includes(form.value.fieldType ?? ""),
 );
 
 /** 為了相容 n-dynamic-tags，將 null/undefined 轉換為空陣列 */

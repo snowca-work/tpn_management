@@ -111,3 +111,6 @@ export interface SurveyConfig {
   createdAt: string;
   updatedAt: string;
 }
+
+/** Interface language */
+export type Language = "en" | "zh";

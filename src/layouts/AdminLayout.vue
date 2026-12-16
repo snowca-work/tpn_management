@@ -1,17 +1,11 @@
 <script setup lang="ts">
 import { useAppStore } from "@/stores/useAppStore";
-import { useLanguageStore, type Language } from "@/stores/useLanguageStore";
+import LanguageSwitcher from "@/components/LanguageSwitcher.vue";
 import { ROLE_LABEL } from "@/utils/permission";
 
 const store = useAppStore();
-const languageStore = useLanguageStore();
 const route = useRoute();
 const router = useRouter();
-
-const languageOptions = [
-  { label: "English", value: "en" as Language },
-  { label: "繁體中文", value: "zh" as Language },
-];
 
 const menus = computed(() => {
   const items = [{ label: "醫師管理", key: "/doctors" }];
@@ -58,11 +52,7 @@ function logout() {
           </div>
           <div class="flex flex-col gap-2">
             <span class="text-sm text-gray-500">語言</span>
-            <n-select
-              :value="languageStore.language"
-              :options="languageOptions"
-              @update:value="languageStore.setLanguage"
-            />
+            <LanguageSwitcher />
           </div>
           <n-button block @click="logout">登出</n-button>
         </div>

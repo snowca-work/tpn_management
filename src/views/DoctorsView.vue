@@ -14,6 +14,7 @@ import type { Doctor, CustomFieldDefinition } from "@/types";
 import { useAppStore } from "@/stores/useAppStore";
 import { useConfirm } from "@/composables/useConfirm";
 import StatusTag from "@/components/StatusTag.vue";
+import CsvImportExportToolbar from "@/components/CsvImportExportToolbar.vue";
 import { DOCTOR_STATUS, toOptions } from "@/utils/status";
 
 const store = useAppStore();
@@ -306,21 +307,17 @@ onMounted(() => {
       <n-divider />
       <div class="flex-1" />
       <template v-if="store.isAdminUp">
-        <div class="flex gap-x-2">
-          <n-button @click="exportCsv">匯出 CSV</n-button>
-          <n-button @click="downloadTemplate">下載範本</n-button>
-          <n-upload
-            accept=".csv"
-            :show-file-list="false"
-            :default-upload="false"
-            @change="handleImport"
-          >
-            <n-button :loading="importing">匯入醫師資料</n-button>
-          </n-upload>
+        <CsvImportExportToolbar
+          :importing="importing"
+          import-text="匯入醫師資料"
+          @export="exportCsv"
+          @template="downloadTemplate"
+          @import="handleImport"
+        >
           <n-button type="primary" @click="router.push('/doctors/create')">
             新增醫師
           </n-button>
-        </div>
+        </CsvImportExportToolbar>
       </template>
     </div>
     <n-data-table

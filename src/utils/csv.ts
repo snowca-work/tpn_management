@@ -1,15 +1,5 @@
-export function downloadCsv(filename: string, rows: Record<string, unknown>[]) {
-  if (!rows.length) return;
-  const headers = Object.keys(rows[0]);
-  const esc = (v: unknown) => {
-    const s =
-      v == null ? "" : typeof v === "object" ? JSON.stringify(v) : String(v);
-    return `"${s.replace(/"/g, '""')}"`;
-  };
-  const csv = [
-    headers.join(","),
-    ...rows.map((r) => headers.map((h) => esc(r[h])).join(",")),
-  ].join("\r\n");
+/** 以 UTF-8 BOM 輸出 CSV 並觸發下載 */
+function triggerCsvDownload(filename: string, csv: string) {
   const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
@@ -18,21 +8,35 @@ export function downloadCsv(filename: string, rows: Record<string, unknown>[]) {
   URL.revokeObjectURL(a.href);
 }
 
+const escapeCell = (v: unknown) => {
+  const s =
+    v == null ? "" : typeof v === "object" ? JSON.stringify(v) : String(v);
+  return `"${s.replace(/"/g, '""')}"`;
+};
+
+export function downloadCsv(filename: string, rows: Record<string, unknown>[]) {
+  if (!rows.length) return;
+  const headers = Object.keys(rows[0]);
+  const csv = [
+    headers.join(","),
+    ...rows.map((r) => headers.map((h) => escapeCell(r[h])).join(",")),
+  ].join("\r\n");
+  triggerCsvDownload(filename, csv);
+}
+
 /**
  * 下載醫師資料 CSV 範本
  * 包含基本欄位和自訂欄位的標題（無大頭貼）
  */
 export function downloadDoctorTemplate(headers: string[], example: string[]) {
-  const esc = (v: string) => `"${v.replace(/"/g, '""')}"`;
-  const csv = [headers.map(esc).join(","), example.map(esc).join(",")].join(
-    "\r\n",
+  const csv = [
+    headers.map(escapeCell).join(","),
+    example.map(escapeCell).join(","),
+  ].join("\r\n");
+  triggerCsvDownload(
+    `doctor-template-${new Date().toISOString().split("T")[0]}.csv`,
+    csv,
   );
-  const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = `doctor-template-${new Date().toISOString().split("T")[0]}.csv`;
-  a.click();
-  URL.revokeObjectURL(a.href);
 }
 
 /**

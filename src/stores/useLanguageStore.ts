@@ -1,7 +1,8 @@
 import { ref } from "vue";
 import { defineStore } from "pinia";
+import type { Language } from "@/types";
 
-export type Language = "en" | "zh";
+export type { Language };
 
 interface LanguageLabel {
   en: string;

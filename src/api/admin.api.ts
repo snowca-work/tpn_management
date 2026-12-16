@@ -3,6 +3,7 @@ import type {
   Account,
   CustomFieldDefinition,
   Doctor,
+  Language,
   Role,
   Submission,
   SurveyConfig,
@@ -215,7 +216,7 @@ export interface RegionOption {
 }
 
 export const getRegionOptions = (
-  language: "en" | "zh" = "en",
+  language: Language = "en",
   country?: "USA" | "Taiwan",
 ): RegionOption[] => {
   const regions = country
@@ -227,12 +228,11 @@ export const getRegionOptions = (
   }));
 };
 
-export const getUSAStateOptions = (
-  language: "en" | "zh" = "en",
-): RegionOption[] => getRegionOptions(language, "USA");
+export const getUSAStateOptions = (language: Language = "en"): RegionOption[] =>
+  getRegionOptions(language, "USA");
 
 export const getTaiwanCountyOptions = (
-  language: "en" | "zh" = "en",
+  language: Language = "en",
 ): RegionOption[] => getRegionOptions(language, "Taiwan");
 
 // ---- Avatar upload ----
